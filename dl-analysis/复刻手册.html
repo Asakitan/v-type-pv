@@ -1,0 +1,1030 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>dl.mp4 · Seedance 2.5 复刻手册</title><style>
+:root{color-scheme:light dark}
+body{font:15px/1.7 -apple-system,'Microsoft YaHei','PingFang SC',sans-serif;max-width:1040px;margin:0 auto;padding:24px 20px 80px;color:#222;background:#fafafa}
+h1{font-size:28px;border-bottom:3px solid #b04fe0;padding-bottom:8px}
+h2{margin-top:48px;border-left:6px solid #b04fe0;padding-left:10px;font-size:22px}
+h3{margin-top:30px;font-size:18px;color:#5a1d86}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid #d9c9ea;padding:6px 9px;vertical-align:top}
+th{background:#efe1fb}
+blockquote{margin:12px 0;padding:6px 14px;border-left:4px solid #d9a8f5;background:#f5ecfc;color:#444}
+img{border:1px solid #ddd;border-radius:4px;vertical-align:top;margin:2px 3px;background:#fff}
+pre{position:relative;background:#1e1b2e;color:#f1ecff;padding:14px 16px;border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.65 Consolas,'Microsoft YaHei',monospace;overflow:auto}
+pre code{font:inherit}
+code{background:#eee3f8;padding:1px 5px;border-radius:3px;font-size:90%}
+pre code{background:none;padding:0}
+.copy{position:absolute;top:6px;right:8px;font:12px sans-serif;border:0;border-radius:4px;padding:3px 10px;background:#b04fe0;color:#fff;cursor:pointer}
+.copy:hover{background:#8c2fc0}
+hr{border:0;border-top:1px dashed #cdb4e6;margin:34px 0}
+@media (prefers-color-scheme:dark){body{background:#17151f;color:#e8e4f0}th{background:#2d2340}td,th{border-color:#46385e}blockquote{background:#241c33;color:#d0c8e0}code{background:#2d2340}h3{color:#d9a8f5}img{border-color:#444}}
+</style></head><body><h1 id="dlmp4-seedance-25-11">dl.mp4 · Seedance 2.5 · 1:1 复刻手册</h1>
+<blockquote>
+<p><strong>改版请看 <a href="视频编辑提示词_赛博改版.html">视频编辑提示词_赛博改版</a></strong>（换人物 + 中二姿势 + 机械羽翼 + 换文案）。本手册是原片的 1:1 复刻分析，改版文档里的「保持不变」部分都以本手册的时间点为准。</p>
+<p>源视频：<code>E:\VC\v-type\dl.mp4</code> — 虚环 VIRTUAL CIRCLE · 角色「七海Nana7mi / 鲨鱼武士」宣传 PV<br>
+规格：720×1280（9:16 竖屏）· 30fps（454 帧）· 15.13 秒 · H.264 + AAC 立体声（音频有声段 0–13.15 秒，之后 2 秒静音）<br>
+时间换算：第 N 帧的时间 = (N−1)/30 秒。文中「#123」都是帧号。<br>
+右上角「七海Nana7mi + bilibili」是 B 站平台水印，不是画面内容，所有参考图都已去掉，提示词里也要求不要生成。</p>
+</blockquote>
+<p><img src="storyboard_overview.png" width="900"></p>
+<hr>
+<h2 id="0">0. 怎么用这份手册</h2>
+<p><strong>三条复刻路线（按还原度从高到低）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>做法</th>
+<th>还原度</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 视频参考</td>
+<td>把 <code>dl_clean_ref.mp4</code> 当 <code>@视频1</code> 喂进去，再配 10 张参考图，用 §10 的提示词</td>
+<td>最高：镜头、节奏、转场、故障直接对着原片学</td>
+<td>先试这条</td>
+</tr>
+<tr>
+<td>B 整片 15 秒图参考</td>
+<td>只喂 10 张参考图，用 §7（完整版）或 §8（精简版）的提示词一次出 15 秒</td>
+<td>高，但转场时机、故障形态会有偏差</td>
+<td>没法用视频参考时</td>
+</tr>
+<tr>
+<td>C 分三段</td>
+<td>把片子拆成 0–4.9 / 4.9–9.8 / 9.8–15.1 三段，每段 ≈5 秒单独生成，后期拼接（§9）</td>
+<td>最稳：每段的指令少，不容易漏</td>
+<td>A、B 漏镜头时</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一定要知道的三件事：</strong></p>
+<ol>
+<li>生成模型不可能做到逐像素一致。提示词能把镜头结构、画风、配色、版式锁到很近，但「虚环」LOGO 的字形、「组建你的战斗偶像天团」这类屏幕文字，模型不一定写对。Seedance 2.5 官方发布页没有提到文字渲染能力；转载的官方指南（摘要部分）建议把精确文字、标识做成现成素材再配合后期。所以 LOGO、片尾卡、铭牌文字我都给了参考图，最后一步建议用后期软件把真实的字叠上去（§12 有清单）。</li>
+<li>参考图是我从原片 720p 帧里裁出来的，分辨率有限（最大 720 宽，面部、腿部等裁剪图已 2–3 倍放大，细节是插值出来的）。有原始高清设定图的话，用原图替换对应的槽位。</li>
+<li>在即梦 / Dreamina 里，输入 <code>@</code> 会弹出素材列表，选中后生成引用标签。下面写成 <code>@图片1</code> 只是占位，实际用标签替换。</li>
+</ol>
+<p><strong>文件清单（都在 <code>E:\VC\v-type\dl-analysis\</code>）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>文件 / 文件夹</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>复刻手册.md</code> / <code>复刻手册.html</code></td>
+<td>本手册（html 版带图片和一键复制按钮）</td>
+</tr>
+<tr>
+<td><code>parts\</code></td>
+<td>参考图与各部位裁切图（R 开头 = 喂给模型的参考图槽位，P 开头 = 部位细节图）</td>
+</tr>
+<tr>
+<td><code>keyframes\</code></td>
+<td>51 张关键帧全图（已去水印，文件名带时间和帧号）</td>
+</tr>
+<tr>
+<td><code>frames_all\</code></td>
+<td>全部 454 帧原始 JPG（含水印，按帧号查时间点用）</td>
+</tr>
+<tr>
+<td><code>storyboard_overview.png</code></td>
+<td>分镜总览图</td>
+</tr>
+<tr>
+<td><code>dl_clean_ref.mp4</code></td>
+<td>去掉右上角水印后的参考视频（逐帧 OpenCV 修补，右上角糊斑已重做）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="1">1. 结构总览（时间轴）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>时间</th>
+<th>帧号</th>
+<th>内容</th>
+<th>主色</th>
+<th>声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.00–0.07</td>
+<td>#1–2</td>
+<td>空紫底（仅渐变+细网格）</td>
+<td>薰衣草紫→近白</td>
+<td>开场重击在 0.12–0.17</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.07–0.93</td>
+<td>#3–28</td>
+<td>竖排「NANA7MI」+ 角色局部极速下摇 + 故障</td>
+<td>深梅紫 + 深蓝紫</td>
+<td>重拍 0.16、0.84</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.93–1.97</td>
+<td>#29–59</td>
+<td>白色大字「VIRTUAL CIRCLE」背景上的腿部特写</td>
+<td>紫底 + 深蓝靴 + 粉肤</td>
+<td>重拍 1.51</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.97–2.17</td>
+<td>#60–65</td>
+<td>空紫底闪（呼吸帧）</td>
+<td>紫</td>
+<td>重拍 2.18</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2.17–3.50</td>
+<td>#66–105</td>
+<td>持剑手臂 + 脸部特写，最后甩头</td>
+<td>紫 + 粉 + 黑</td>
+<td>重拍 2.83、3.51</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3.50–4.93</td>
+<td>#106–148</td>
+<td>圆锯盘特写（黄色火焰环）+ 急变焦</td>
+<td>淡紫蓝 + 荧光黄</td>
+<td>能量爬升，4.85 重拍</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4.93–6.45</td>
+<td>#149–195</td>
+<td>白闪 → 荧光黄青鲨鱼冲镜头 → 闪电折线 → 白闪</td>
+<td>荧光黄/青/白</td>
+<td>全片最响（4.9），6.3 噪声上扬</td>
+</tr>
+<tr>
+<td>7</td>
+<td>6.45–9.75</td>
+<td>#196–293</td>
+<td>主角全身定格 + UI 开机 + 眨眼 + 故障退出</td>
+<td>紫/白/黄/青/黑</td>
+<td>高能持续，9.5 最后重拍</td>
+</tr>
+<tr>
+<td>8</td>
+<td>9.75–10.10</td>
+<td>#294–303</td>
+<td>纯黑</td>
+<td>黑</td>
+<td>9.7 音乐骤停</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10.10–12.10</td>
+<td>#304–363</td>
+<td>「虚环」LOGO 光线→故障显形→彩虹轨道→银白铬质</td>
+<td>黑 + 银白 + 彩虹</td>
+<td>安静的合成器长音垫</td>
+</tr>
+<tr>
+<td>10</td>
+<td>12.10–15.13</td>
+<td>#364–454</td>
+<td>片尾卡「组建你的战斗偶像天团」，3 次小故障后静止</td>
+<td>黑 + 粉红 + 白</td>
+<td>12.5 短促提示音，13.15 起无声</td>
+</tr>
+</tbody>
+</table>
+<p><strong>切点都踩在鼓点上。</strong> 音频节拍约 89 BPM（每 0.67 秒一拍），检测到的重拍在 0.16、0.84、1.51、2.18、2.83、3.51、4.18、4.85、5.50、6.18、6.85、7.50、8.17、8.85、9.52 秒，对应画面的切换：0.84≈0.93 换版式、2.18 脸部入画、3.51 甩头进圆盘、4.85≈4.93 急变焦→白闪、6.18≈6.3 闪电折线、6.85≈6.9 UI 标签开机、7.50 铭牌出字、9.52≈9.55 故障退出。</p>
+<hr>
+<h2 id="2">2. 逐镜头文字化</h2>
+<h3 id="0-000007-12">镜头 0 · 空紫底（0.00–0.07 秒，#1–2）</h3>
+<p><img src="keyframes/K01_00.00s_f0001_bg_empty.png" width="150"></p>
+<p>整个画面是一张竖向渐变：顶部薰衣草紫 <code>#D790F8</code>，中部 <code>#DB99FB</code>，往下逐渐变浅，底部接近纯白 <code>#F5EFFD</code>。上半部有极淡的白色细线，构成矩形网格（像设计稿的参考线），还有轻微的横向扫描线。没有任何主体。</p>
+<h3 id="1-007093-328">镜头 1 · 竖排大字 + 局部极速下摇（0.07–0.93 秒，#3–28）</h3>
+<p><img src="keyframes/K02_00.27s_f0009_nana7mi_text_in.png" width="130"> <img src="keyframes/K03_00.33s_f0011_bodyscan_hair_sword.png" width="130"> <img src="keyframes/K04_00.40s_f0013_bodyscan_glitch.png" width="130"> <img src="keyframes/K05_00.53s_f0017_glitch_cyan.png" width="130"> <img src="keyframes/K06_00.60s_f0019_glitch_magenta.png" width="130"> <img src="keyframes/K07_00.87s_f0027_whip_blur.png" width="130"></p>
+<ul>
+<li><strong>竖排大字「NANA7MI」</strong>：深梅紫 <code>#70006A</code>，超粗窄体无衬线（像 Impact / Bebas 一类），<strong>顺时针旋转 90°，自上而下读</strong>（字母顶部朝右）。位置贴画面右缘，横向占 x≈395–700（约 42% 画面宽），纵向从 y≈450 一直排到 y≈1240（字被画面底边附近截断，「MI」几乎贴底）。出现方式是故障闪现：0.07 秒先露出下半截深色字，0.13–0.20 秒变成同位置的浅蓝色（<code>#9AAEF0</code> 左右）半透明重影，0.27 秒定位为完整的深梅紫。</li>
+<li><strong>背景里的角色局部</strong>（0.27–0.87 秒）：镜头从上往下极速快摇，掠过角色身上的局部超近特写，且不是连续平滑的，而是被故障切成几段——</li>
+<li>上部：栗棕色发丝，发尖带青色高光（<code>#38D0F0</code> 一类），旁边是黑色长剑的剑身，剑身一侧拖着黄色火焰/能量线（<code>#FDFF8F</code>），剑柄处露出银色尖刺护手；</li>
+<li>中部：黑色袖子，袖口缠着黄黑 "DANGER" 胶带（画面里可读到 "…GER"）；</li>
+<li>下部：腰间蓝色束带（带银色方形扣件）、黑色的鲨鱼鳍形披风（带一道黄色月牙高光）、粉色的大腿。</li>
+<li>所有元素都带深蓝紫色的手绘轮廓线。</li>
+<li><strong>故障</strong>：画面不停有横向扫描线撕裂（整行像素水平位移）、方块状色块错位（上缘有一排薰衣草色的矩形块遮挡）、RGB 通道分离（红/青错位）。0.53 秒（#17）整体反色成青蓝（天蓝色 <code>#3AA0E8</code> 调），0.60 秒（#19）整体反色成洋红（<code>#E040C8</code> 调）并有白色泛光。</li>
+<li>0.87 秒（#27）：动态模糊急甩，深紫色的披风/剑影糊成一片，竖排字仍清晰。</li>
+<li>声音：0.12–0.17 秒的重击是全片最强的一个瞬态（onset 强度 10），0.67、0.84 是重拍。</li>
+</ul>
+<h3 id="2-093197-2959">镜头 2 · 腿部特写（0.93–1.97 秒，#29–59）</h3>
+<p><img src="keyframes/K08_00.93s_f0029_bg_bigtype_empty.png" width="130"> <img src="keyframes/K09_01.13s_f0035_foot_enters.png" width="130"> <img src="keyframes/K10_01.27s_f0039_leg_sweep.png" width="130"> <img src="keyframes/K11_01.47s_f0045_legs_closeup.png" width="130"> <img src="keyframes/K12_01.87s_f0057_legs_rgbsplit_whip.png" width="130"></p>
+<ul>
+<li>0.93 秒硬切到干净的紫底，右上方出现<strong>白色超粗窄体大字</strong>：上行 "VIRTUAL"（最初只露出 "VR" 左半），下行 "CIRCLE"（露出 "RCLE" 右半），字高约 250 像素（占画面高的 20%），纯白 <code>#FEFDFE</code>；底下有极细的白色网格线。</li>
+<li>0.97–1.20 秒：一只<strong>赤脚</strong>从右上角入画，接着一条<strong>深海军蓝过膝长靴的腿</strong>自右上向左下斜扫（动态模糊明显），靴子带蓝紫渐变（靴口深 <code>#27185D</code>→靴筒 <code>#4933A4</code>，高光电蓝）。</li>
+<li>1.30–1.80 秒稳定为腿部特写（慢速轻微推近）：</li>
+<li>画面左侧是一条<strong>裸露的屈膝腿</strong>，膝盖朝上，皮肤是近白浅粉 <code>#FCF1F5</code>，亮面泛白，阴影与边缘是洋红 <code>#E0189F</code> 轮廓线；大腿上套着一圈<strong>青蓝色尖刺荆棘腿环</strong>，环上有银灰色圆锥尖刺；赤足脚尖朝下；</li>
+<li>画面右侧是<strong>长靴腿</strong>：靴子贴腿的亮面质感，大腿上部有两条黄黑斜纹 <strong>"DANGER" 警戒胶带呈 X 形交叉缠绕</strong>；上方有一块<strong>红色标签贴片</strong>（红底白字，字样不可读，像 "VAGANG/KOMG"），靴筒边上有银灰小尖刺；</li>
+<li>靴子后方露出一片白色的尖角（halftone 网点的白色刀光/三角），腿后方是大字 "VR…" 与 "RCLE"。</li>
+<li>1.80–1.97 秒：镜头向上急甩，画面 RGB 通道分离（绿/洋红色边），动态模糊把腿糊成一片，之后溶到空紫底。</li>
+</ul>
+<h3 id="3-197217-6065">镜头 3 · 空紫底呼吸帧（1.97–2.17 秒，#60–65）</h3>
+<p><img src="keyframes/K13_02.00s_f0061_blank_flash.png" width="130"></p>
+<p>只有渐变底 + 很淡的横向网格线，没有主体，约 0.2 秒。让节奏换气，下一拍（2.18 秒重拍）角色入画。</p>
+<h3 id="4-217350-66105">镜头 4 · 持剑手臂 + 脸部特写（2.17–3.50 秒，#66–105）</h3>
+<p><img src="keyframes/K14_02.17s_f0066_sword_arm_enters.png" width="130"> <img src="keyframes/K15_02.33s_f0071_face_enters.png" width="130"> <img src="keyframes/K16_03.00s_f0091_face_closeup.png" width="130"> <img src="keyframes/K17_03.33s_f0101_face_turn_start.png" width="130"> <img src="keyframes/K18_03.50s_f0106_hair_whip_blur.png" width="130"></p>
+<ul>
+<li>2.17 秒：持剑的<strong>手臂</strong>从画面右侧横着入画——黑色长袖、袖上黄色小标签、银色圆环尖刺护手（握着黑色剑柄/剑身）、青蓝色冰晶护腕；脸部在画面右上角只露出一半。</li>
+<li>2.33 秒起：<strong>脸部特写</strong>，微侧脸，脸先从画面右上方滑入（2.33 秒时约 x 340–720，y 100–560），然后向画面中央偏左移动，3.0 秒落在约 x 200–560、y 160–620；<strong>琥珀橙色的眼睛直视镜头</strong>，嘴角上扬露出<strong>一颗尖尖的虎牙（鲨鱼牙）</strong>，是自信挑衅的笑。头发在画面上方，高马尾和黑色大蝴蝶结（带红色标签）在头后上方。</li>
+<li>2.50–3.30 秒：构图基本稳定，发丝与马尾极轻微摆动，镜头极缓慢推近；画面左侧后方露出白色大字 "VIRTUAL CIRCLE" 的局部；底部白雾渐变到纯白。</li>
+<li>3.30–3.50 秒：头部迅速转向（镜头同向甩动），<strong>长发被拉成向右的拖尾</strong>，混进青蓝色和洋红色的速度线，动态模糊（#106）。</li>
+<li>此段是整片里角色<strong>面部最清晰</strong>的位置，用于锁定脸型（见 §4）。</li>
+</ul>
+<h3 id="5-350493-106148">镜头 5 · 圆锯盘特写（3.50–4.93 秒，#106–148）</h3>
+<p><img src="keyframes/K19_03.63s_f0110_disc_swing_in.png" width="130"> <img src="keyframes/K20_03.83s_f0116_disc_enter.png" width="130"> <img src="keyframes/K21_04.17s_f0126_disc_hold.png" width="130"> <img src="keyframes/K22_04.83s_f0146_disc_push.png" width="130"> <img src="keyframes/K23_04.97s_f0150_disc_zoom_blur.png" width="130"></p>
+<ul>
+<li>3.57 秒（#108）：整屏动态模糊，栗棕色发丝、青蓝和洋红的色条横扫；3.63 秒（#110）圆盘从右侧甩入，左侧还残留发丝的拖尾。</li>
+<li>3.77–4.83 秒：<strong>圆锯盘</strong>占满画面。盘面淡紫蓝 <code>#7879C3</code>（暗部 <code>#645EA7</code>、亮部 <code>#A2A5E0</code>），中间是同心圆凹凸的圆形盘心，外围一圈<strong>星形锯齿</strong>，锯齿边缘用<strong>黄色细线 <code>#F1FE97</code> 描边</strong>；盘面下方偏左有一处<strong>橙色（≈<code>#FF9A2E</code>）手写涂鸦签名</strong>；顶部有一小块洋红色标记。盘外圈是<strong>黄色火焰环</strong>（<code>#FDFF8F</code> 黄、白色核心、青色 <code>#7AFEF4</code> 外缘），火焰舌头呈尖锐的弧形向外甩；盘的下方还有一张略模糊的紫色齿轮（盘后层）；左下一根黑色剑身带蓝色边斜穿画面。</li>
+<li>背景顶部是白色大字 "VIRTUAL"（<code>VIRTUAL</code> 约占 x 0–588，y 46–329）。</li>
+<li>运动：圆盘缓慢旋转，火焰舌头逐帧抖动，镜头缓慢推近（约 105%）。</li>
+<li>4.85–4.97 秒：<strong>急速变焦拉近</strong>，盘面糊成大块的紫灰色动态模糊。</li>
+</ul>
+<h3 id="6-493645-149195">镜头 6 · 鲨鱼爆闪转场（4.93–6.45 秒，#149–195）</h3>
+<p><img src="keyframes/K24_05.03s_f0152_white_burst.png" width="110"> <img src="keyframes/K25_05.17s_f0156_shark_streak.png" width="110"> <img src="keyframes/K26_05.50s_f0166_shark_radial.png" width="110"> <img src="keyframes/K27_05.83s_f0176_shark_mouth.png" width="110"> <img src="keyframes/K28_06.17s_f0186_cyan_flood.png" width="110"> <img src="keyframes/K29_06.30s_f0190_zigzag_flash.png" width="110"> <img src="keyframes/K30_06.43s_f0194_white_out.png" width="110"></p>
+<ul>
+<li>5.00 秒硬切：画面几乎全白，<strong>仅顶部有一条薰衣草紫的带</strong>（约占画面高的 15–20%），带里有细白的竖向速度线；散落着青色、黄色的<strong>小三角形碎片</strong>（带水平条纹网点的轮廓三角），右上角有一些青色的小颗粒和白色线条状的飞溅。</li>
+<li>5.10–5.23 秒：一条<strong>荧光黄 + 荧光青的鲨鱼</strong>（动态模糊的色块）从左下斜冲向右上，越来越大，5.23 秒黄色色块已占满画面。</li>
+<li>5.33–5.50 秒：<strong>径向模糊</strong>极强，青色和黄色的条带向镜头冲来，夹杂淡紫色的椭圆小水泡（<code>#9185D3</code>，带白色边）和淡紫色的飞白笔触。</li>
+<li>5.67–6.00 秒：<strong>鲨鱼张口冲镜头</strong>。黄色上颚，青色粗轮廓线，青色<strong>锯齿牙</strong>（牙面带水平条纹网点），左上有白青色的椭圆眼睛带一点高光；画面下缘是白色，上缘是薰衣草紫；周围还有淡紫色的椭圆泡泡与三角形碎片。</li>
+<li>6.03–6.20 秒：青黄色的洪流淹没整个画面（鲨鱼身体擦过镜头）。</li>
+<li>6.23 秒：画面顶部出现巨大的青色锯齿三角形；6.30 秒：淡黄底上有一条<strong>白青色的闪电折线（"W" 形，描边带青色条纹）</strong>横穿画面。</li>
+<li>6.37–6.45 秒：逐渐闪成<strong>纯白</strong>（先是淡黄白，再全白）。</li>
+<li>声音：这里是全片最响的区域，RMS 在 4.85 秒达到峰值 0.31，6.3–6.5 秒有一段宽带噪声上扬（2–4 kHz 的亮带）。</li>
+</ul>
+<h3 id="7-ui-645975-196293">镜头 7 · 主角全身定格 + UI 开机（6.45–9.75 秒，#196–293）</h3>
+<p><img src="keyframes/K31_06.57s_f0198_character_reveal.png" width="130"> <img src="keyframes/K32_06.83s_f0206_ui_tags_pop.png" width="130"> <img src="keyframes/K33_07.17s_f0216_nameplate_empty.png" width="130"> <img src="keyframes/K35_08.13s_f0245_hero_full.png" width="130"> <img src="keyframes/K36_09.17s_f0276_wink.png" width="130"> <img src="keyframes/K37_09.63s_f0290_glitch_out.png" width="130"></p>
+<p>这一段是整片的「主视觉定格」，也是人物画风最完整的画面（高清参考以 <code>parts\R01_hero_fullbody_noUI.png</code> 为准）。</p>
+<p><strong>构图（竖屏，人物偏中左）：</strong><br>
+- 角色是<strong>跃起的动态姿势</strong>：身体前倾向左，右腿（画面右）向后伸、穿长靴，左腿（画面左）屈膝抬起并赤足；<strong>一把黑色巨剑扛在肩后</strong>（剑柄在画面左，握在一只手里，剑身向右上斜伸出去，剑头连着圆锯盘），脸朝向镜头，微笑；高马尾带黑色大蝴蝶结向右上方飘起，发尾长而卷。<br>
+- <strong>背景</strong>：顶部是薰衣草紫，向下渐变为白；顶部一排浅薰衣草色的大号幽灵字 "nana7mi"（半透明、细线条窄体，被上边裁切）；左侧是<strong>一条巨大的荧光黄 + 青色鲨鱼</strong>，头部在左上，张开的嘴里露出青色锯齿牙，身体与尾鳍向左出画；右侧（画面右上）是<strong>黄色火焰环的圆锯盘</strong>，被人物遮住一半；人物身后是<strong>白色的、带淡蓝紫阴影的冰水大浪</strong>（7.0 秒前后顶部可见一团大的白色浪花）；脚下是一丛<strong>向上突起的蓝紫色冰锥</strong>与白色飞溅。<br>
+- <strong>推镜与动画</strong>：6.50 秒从白闪里，人物从右侧（略小）快速滑入并放大，约 7.0 秒定位；之后到 9.5 秒是<strong>极慢的推近</strong>（约 103–106%）；人物是 2D 动画的细微摆动：发丝、马尾、披风持续飘；<strong>9.17–9.30 秒眨眼/挤一下眼</strong>（左眼闭，嘴仍在笑）。</p>
+<p><strong>UI 叠层（按出现顺序）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>元素</th>
+<th>位置与样式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.50–6.90</td>
+<td>左侧标签条依次「开机」</td>
+<td>先是深海军蓝 <code>#04073C</code> 的空矩形条（6.50 起），再依次填入文字，6.90 秒全部就位</td>
+</tr>
+<tr>
+<td>6.90 起</td>
+<td>「▬ VTYPE」标签</td>
+<td>深海军蓝矩形，白色粗体，约 x 48–150，y 757–790</td>
+</tr>
+<tr>
+<td>6.90 起</td>
+<td>半透明大字「[ 鲨鱼武士 ]」</td>
+<td>白色半透明（约 50% 不透明），约 x 95–285，y 790–825，叠在白色浪花上</td>
+</tr>
+<tr>
+<td>6.90 起</td>
+<td>「// 脆鲨——」「// 撕碎一切!」</td>
+<td>两条深海军蓝标签，白字，前缀斜线 <code>//</code>；约 x 48–175，y 842–915</td>
+</tr>
+<tr>
+<td>7.17–7.50</td>
+<td>右上角铭牌</td>
+<td>先出现<strong>空</strong>的深海军蓝矩形（带一点黄色的故障碎片），7.37–7.50 秒打出文字</td>
+</tr>
+<tr>
+<td>7.50 起</td>
+<td>铭牌文字</td>
+<td>小字「— [鲨鱼武士]」；大字「<strong>七海Nana7mi</strong>」白色粗体无衬线（约 44 px 高）；铭牌约 x 291–709，y 67–155；左上有一小段洋红色角标，右侧有洋红色竖条，右上角两行极小的 "VIRTUAL CIRCLE"</td>
+</tr>
+<tr>
+<td>6.90 起</td>
+<td>右下角图标行</td>
+<td>4 个白色细线小图标（准星、方框、叉、方块）+ 微缩 "VIRTUAL CIRCLE"，下方一条细洋红线，约 x 545–710，y 1225–1275</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>9.55–9.70 秒故障退出</strong>：画面横向撕裂，蓝色切片位移，人物与文字出现多层重影，UI 文字糊成条纹；9.77 秒硬切黑（#294）。</li>
+<li>声音：此段保持高能鼓点，最后一个重拍在 9.52 秒。</li>
+</ul>
+<h3 id="8-9771010-294303">镜头 8 · 黑场（9.77–10.10 秒，#294–303）</h3>
+<p><img src="keyframes/K38_09.77s_f0294_black_cut.png" width="110"></p>
+<p>纯黑（<code>#030303</code> 上下），带极淡的横向扫描线。音乐在 9.7 秒骤停，进入安静段。</p>
+<h3 id="9-logo10101210-304363">镜头 9 · 「虚环」LOGO（10.10–12.10 秒，#304–363）</h3>
+<p><img src="keyframes/K39_10.17s_f0306_logo_line.png" width="110"> <img src="keyframes/K40_10.50s_f0316_logo_particles.png" width="110"> <img src="keyframes/K41_10.83s_f0326_logo_assemble.png" width="110"> <img src="keyframes/K42_11.17s_f0336_logo_rgb_arc.png" width="110"> <img src="keyframes/K43_11.33s_f0341_logo_arc_sweep.png" width="110"> <img src="keyframes/K45_11.83s_f0356_logo_final.png" width="110"></p>
+<p>LOGO 位于画面<strong>正中略偏上</strong>（整体约 x 160–560，y 543–720，中心 ≈ (360, 632)，宽约 55%）。</p>
+<ul>
+<li>10.17 秒：黑场上一条<strong>细长的发光波浪线</strong>（白芯、带洋红/紫色的光晕，形状像一条缓缓上扬的「~」，左低右高），横在 LOGO 位置的下沿。</li>
+<li>10.33 秒：线条断成几段，剩右半段与散落的小短线/粒子。</li>
+<li>10.50 秒：「虚环」两字开始显形，起初只有<strong>洋红色的字轮廓</strong>，左上方出现一颗<strong>紫色的四角星火花</strong>，带短短的彩色拖尾。</li>
+<li>10.67–10.83 秒：字逐渐变白，字边有黄/洋红/青的 RGB 色偏移（故障），左上出现一段黄到紫渐变的弧线雏形。</li>
+<li>11.00–11.33 秒：<strong>一道彩虹渐变的环形轨道线（椭圆）从左上绕过文字，扫向右下</strong>，渐变色从左上的淡黄白过渡到右下的蓝紫；字面仍有黄/洋红的色差；11.33 秒轨道线定型，下方出现<strong>细线胶囊框</strong>，内有极小的斜体 "VIRTUAL CIRCLE"，轨道线右下端带一颗<strong>四角星</strong>。</li>
+<li>11.50–12.10 秒：全部色彩收敛成<strong>银白铬质</strong>（白到银灰的金属渐变），静止。</li>
+<li>LOGO 字形：「虚环」两字是<strong>斜体手写感的锐利美术字</strong>，笔画有长尾撇出，「虚」的上半部与「环」的右半部被轨道线圈住。</li>
+</ul>
+<h3 id="10-12101513-364454">镜头 10 · 片尾卡（12.10–15.13 秒，#364–454）</h3>
+<p><img src="keyframes/K46_12.17s_f0366_endcard_in.png" width="110"> <img src="keyframes/K47_12.37s_f0372_endcard_glitch.png" width="110"> <img src="keyframes/K48_12.83s_f0386_endcard_glitch2.png" width="110"> <img src="keyframes/K49_13.83s_f0416_endcard_cross_marks.png" width="110"> <img src="keyframes/K50_14.67s_f0441_endcard_hold.png" width="110"></p>
+<p>12.17 秒（#366）硬切，纯黑底，页面元素：</p>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>内容与样式</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>胶囊标签</td>
+<td>粉红 <code>#C3005F</code> 矩形，两端是<strong>像素棋盘格（粉/黑）锯齿边</strong>，内为白色小号粗体「虚环「满月回」测试火热招募中」</td>
+<td>x 210–509，y 520–545</td>
+</tr>
+<tr>
+<td>主标题</td>
+<td>「<strong>组建你的战斗偶像天团</strong>」，白色 <code>#FAF6FA</code>，重磅黑体（类似思源黑体 Heavy），带极淡的粉紫错位阴影</td>
+<td>x 78–641，y 602–655（居中，字高约 53 px）</td>
+</tr>
+<tr>
+<td>幽灵大字</td>
+<td>暗灰（比黑底只亮一点点）的 "VIRTUAL CIRCLE" 超粗窄体，位于标题后面</td>
+<td>约 x 20–705，y 530–690</td>
+</tr>
+<tr>
+<td>粉红十字</td>
+<td>粉红 <code>#DF007E</code> 像素风 "+"</td>
+<td>x 94–123，y 218–247</td>
+</tr>
+<tr>
+<td>棋盘格圆点</td>
+<td>粉红/黑 4×4 像素方格组成的圆点</td>
+<td>x 580–623，y 1015–1058（直径≈43）</td>
+</tr>
+<tr>
+<td>极暗 UI</td>
+<td>左上两个小箭头图标「↘↘」与方框「⇲」、右上一组三个方框小图标、左中一条暗灰矩形条（约 x 30–210，y 425–455）、一条细线（约 x 390–690，y 478–488）、右下微缩图标行与不可读的微缩小字、右下角竖向几个小圆点</td>
+<td>全部极低对比度</td>
+</tr>
+</tbody>
+</table>
+<p>故障事件：<br>
+- <strong>12.17–12.23 秒</strong>：标题与胶囊首次出现，12.23–12.50 秒标题发生剧烈的<strong>水平扫描线撕裂</strong>（文字被切成多段横条位移，边缘有白色噪点），12.30 秒起有灰白色的 "×" 标记短暂出现在标题上方（≈y 190）和下方（≈y 910）；<br>
+- <strong>12.83 秒</strong>：标题再闪一次轻微撕裂，<strong>棋盘格圆点变形成闪电形的粉红色小块</strong>；<br>
+- <strong>12.93–13.13 秒、13.93–14.03 秒</strong>：标题下方 / 上方出现一条<strong>点阵虚线条</strong>（白色小点组成，约 120–170 px 宽）；<br>
+- <strong>13.50 秒</strong>：小故障再来一次（圆点又变闪电形）；<br>
+- <strong>13.67–14.00 秒</strong>：几个灰白色的 "×" 与 "+" 十字标记短暂闪现（散在画面左上、中下、右下）；<br>
+- 其余时间画面<strong>静止</strong>，一直到 15.13 秒结束。音频在 12.5 秒有一个短促的提示音，13.15 秒淡出，最后约 2 秒无声。</p>
+<hr>
+<h2 id="3">3. 画风圣经（人物画风按视频）</h2>
+<blockquote>
+<p>这是整份提示词里最关键的一层。<strong>所有镜头里的人物、鲨鱼、圆盘、水花都要落在同一套画法里。</strong></p>
+</blockquote>
+<h3 id="31">3.1 一句话</h3>
+<p><strong>高饱和霓虹波普风的日系二次元赛璐珞插画</strong>——彩色手绘线稿、粉紫过曝的皮肤、漆皮般的黑色服装、街头涂鸦式的荧光黄青色块，再叠上扫描线 / RGB 色差 / 块状故障 / 白闪的数码包装。</p>
+<h3 id="32">3.2 线条（线稿）</h3>
+<ul>
+<li><strong>彩色线稿，不是黑线</strong>：人物外轮廓是深蓝紫色（<code>#2A1FA8</code>～<code>#4933A4</code>），粗细有明显入笔收笔变化（起笔重、收笔尖），转折处有一点毛躁的手绘感。</li>
+<li><strong>双层描边</strong>：在深蓝紫主线之外，还有一层 1–2 像素的<strong>青蓝色 / 洋红色错位描边</strong>（像色差、轻微的 RGB 通道偏移），所以人物边缘总带一圈电光的彩色晕。</li>
+<li>皮肤的轮廓线是<strong>洋红色</strong>（<code>#E0189F</code> 一类），像边缘轮廓光；黑色衣物的轮廓线是<strong>电蓝色</strong>，并在衣服边上留一条亮蓝高光线。</li>
+<li>内部线条精简：脸部只用少量线（眼线、鼻梁一点、嘴缝），衣服用块面分割而不是密集的衣褶线。</li>
+</ul>
+<h3 id="33">3.3 上色与光影</h3>
+<ul>
+<li><strong>赛璐珞硬边阴影，2–3 阶</strong>，没有柔和的渐变或厚涂笔触。</li>
+<li><strong>皮肤</strong>：亮面几乎是近白的浅粉 <code>#FCF1F5</code>（有些地方过曝到纯白），暗部是饱和的洋红紫 <code>#A860C6</code>，阴影边缘硬而干脆；皮肤整体偏粉紫而不是自然肤色。</li>
+<li><strong>头发（栗棕色）</strong>：暗部 <code>#4C235E</code>～<code>#6F3761</code>，中间调 <code>#9C619A</code>，高光反射成紫色 <code>#C08BD5</code>；发束是<strong>平涂的色块</strong>，发尖锐利；头顶有一道<strong>锯齿状的闪电形洋红高光</strong>；马尾根部有<strong>网点（halftone）纹理</strong>；发梢外缘有青色/蓝色的轮廓光。</li>
+<li><strong>黑色服装</strong>：不是纯黑，是深海军蓝黑 <code>#27185D</code>，带<strong>电蓝色的边缘高光</strong>和一两块白紫色的<strong>漆皮反光块</strong>，像 latex / 塑胶。</li>
+<li><strong>金属</strong>（银色发夹、尖刺护手）：冷灰 + 白色高光块 + 深蓝紫轮廓线，高光是大块的硬边。</li>
+<li><strong>冰晶</strong>（护腕）：半透明冰蓝 <code>#AFFAF9</code>/<code>#E8FCFE</code>，棱面切割，白色高光边。</li>
+<li><strong>眼睛</strong>：大而尖的上挑眼，<strong>琥珀橙黄色虹膜</strong>，深紫色的粗上眼线，白色星点高光；眼白在阴影里偏淡紫。</li>
+</ul>
+<h3 id="34">3.4 人物比例与脸</h3>
+<ul>
+<li><strong>偏 Q 的 4–5 头身</strong>：大头、短躯干、粗圆的大腿、小手小脚；跳跃姿势下腿部有强透视压缩（近大远小）。</li>
+<li>脸尖下巴，脸颊略有洋红腮红；<strong>钝直刘海</strong>盖眉，右侧鬓发短，左侧鬓发尖端外翘；<strong>鲨鱼牙（虎牙）</strong>露出一颗，微笑自信带点挑衅。</li>
+<li>动态表情：笑、挤眼（眨眼），不做夸张的变形脸。</li>
+</ul>
+<h3 id="35">3.5 背景与配套元素的画法</h3>
+<ul>
+<li><strong>背景</strong>：薰衣草紫 <code>#D990FA</code> 垂直渐变到近白 <code>#F5EFFD</code>，上半部叠<strong>极细的白色网格线</strong>；底部有白色雾化渐变。</li>
+<li><strong>大字排版</strong>：白色或深梅紫的<strong>超粗窄体无衬线</strong>，字高占画面 20–60%，被人物部分遮挡，有轻微的扫描线/错位。</li>
+<li><strong>鲨鱼 / 圆盘火焰</strong>：<strong>扁平的 2D 涂鸦风色块</strong>——荧光黄 <code>#FDFF8F</code> 填色 + 荧光青 <code>#7AFEF4</code> 粗描边 + 青色的水平条纹网点，像街头喷漆 / 贴纸。</li>
+<li><strong>水花与冰锥</strong>：白色浪花带淡蓝紫阴影，蓝紫渐变的<strong>长尖三角形冰锥</strong>，边缘有青色高光。</li>
+<li><strong>数码质感</strong>：横向扫描线、RGB 通道错位、块状位移、过曝白闪（impact frame）、动态模糊的拖影帧（smear frame）。</li>
+</ul>
+<h3 id="36">3.6 色板</h3>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>色值</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>背景·上</td>
+<td><code>#D790F8</code>～<code>#DB95FB</code></td>
+<td>薰衣草紫</td>
+</tr>
+<tr>
+<td>背景·中</td>
+<td><code>#DB99FB</code>～<code>#E2B1FC</code></td>
+<td></td>
+</tr>
+<tr>
+<td>背景·下</td>
+<td><code>#F3E9FE</code>～<code>#F6F5FD</code></td>
+<td>近白</td>
+</tr>
+<tr>
+<td>竖排大字</td>
+<td><code>#70006A</code></td>
+<td>深梅紫（有 <code>#7B1378</code> 变体）</td>
+</tr>
+<tr>
+<td>白色大字</td>
+<td><code>#FEFDFE</code></td>
+<td></td>
+</tr>
+<tr>
+<td>皮肤亮面</td>
+<td><code>#FCF1F5</code></td>
+<td>近白浅粉</td>
+</tr>
+<tr>
+<td>皮肤暗部</td>
+<td><code>#A860C6</code></td>
+<td>洋红紫</td>
+</tr>
+<tr>
+<td>皮肤轮廓光</td>
+<td><code>#E0189F</code></td>
+<td>洋红</td>
+</tr>
+<tr>
+<td>头发暗/中/高光</td>
+<td><code>#4C235E</code> / <code>#9C619A</code> / <code>#C08BD5</code></td>
+<td>栗棕偏紫</td>
+</tr>
+<tr>
+<td>头发底色</td>
+<td><code>#6F3761</code></td>
+<td></td>
+</tr>
+<tr>
+<td>蓝色内挑染</td>
+<td><code>#2A1FA8</code>～<code>#4933A4</code></td>
+<td>钴蓝</td>
+</tr>
+<tr>
+<td>黑色服装</td>
+<td><code>#27185D</code></td>
+<td>深海军蓝黑</td>
+</tr>
+<tr>
+<td>电蓝边光</td>
+<td><code>#4933A4</code>～<code>#4F8CFF</code></td>
+<td></td>
+</tr>
+<tr>
+<td>冰晶</td>
+<td><code>#AFFAF9</code>、<code>#E8FCFE</code></td>
+<td></td>
+</tr>
+<tr>
+<td>圆盘盘面</td>
+<td><code>#7879C3</code>（亮 <code>#A2A5E0</code>、暗 <code>#645EA7</code>）</td>
+<td>淡紫蓝</td>
+</tr>
+<tr>
+<td>荧光黄</td>
+<td><code>#FDFF8F</code>、<code>#F1FE97</code>、<code>#FAFFC9</code></td>
+<td>鲨鱼、火焰环、描边</td>
+</tr>
+<tr>
+<td>荧光青</td>
+<td><code>#7AFEF4</code>、<code>#A6FFE1</code></td>
+<td>鲨鱼描边、牙、冰锥高光</td>
+</tr>
+<tr>
+<td>水花阴影</td>
+<td><code>#8D82D7</code>、<code>#AACAF4</code>、<code>#DBDCF9</code></td>
+<td></td>
+</tr>
+<tr>
+<td>UI 深海军蓝</td>
+<td><code>#04073C</code></td>
+<td>铭牌、标签</td>
+</tr>
+<tr>
+<td>粉红（片尾）</td>
+<td><code>#C3005F</code>（胶囊）、<code>#DF007E</code>（十字）、<code>#D9007A</code>（圆点）</td>
+<td></td>
+</tr>
+<tr>
+<td>片尾标题白</td>
+<td><code>#FAF6FA</code></td>
+<td></td>
+</tr>
+<tr>
+<td>片尾底</td>
+<td><code>#000000</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="37">3.7 画风锚点句（可粘贴到每条提示词的开头）</h3>
+<p><strong>中文版：</strong></p>
+<pre><code>高饱和霓虹波普风日系二次元赛璐珞动画：深蓝紫色手绘彩色轮廓线（入笔收笔有粗细变化，转折略毛躁），外加青蓝与洋红错位的色差描边；皮肤以近白浅粉作亮面、饱和洋红紫作硬边阴影、洋红色边缘轮廓光；栗棕色头发 2–3 阶平涂色块，带锯齿状闪电形高光和网点纹理；黑色服装是深海军蓝黑的漆皮质感，带电蓝色边缘高光；背景为薰衣草紫 #D990FA 到近白的垂直渐变，叠极细白色网格线、白色超粗窄体大字、荧光黄 #FDFF8F 与荧光青 #7AFEF4 的扁平涂鸦色块、锐利的蓝紫冰锥与白色水花；全程带横向扫描线、RGB 通道错位、块状故障与过曝白闪。2D 赛璐珞动画质感，偏 Q 的 4–5 头身比例，不是写实、不是 3D 渲染、不是厚涂。
+</code></pre>
+<p><strong>English version（平台只收英文时用）：</strong></p>
+<pre><code>High-saturation neon pop-art Japanese anime cel animation: hand-drawn dark indigo coloured outlines with tapered stroke weight and slightly rough corners, plus a cyan/magenta chromatic-aberration offset outline; skin with near-white pink highlights, hard-edged saturated magenta-violet shadows and a magenta rim light; chestnut hair in 2–3 flat tone blocks with a jagged lightning-shaped highlight and halftone dots; glossy navy-black latex-like outfit with electric-blue edge light; lavender #D990FA to near-white vertical gradient background with ultra-thin white grid lines, huge white condensed grotesque type, flat neon-yellow #FDFF8F and neon-cyan #7AFEF4 graffiti shapes, sharp blue-violet ice spikes and white water splashes; scanlines, RGB-split, block glitch and overexposed white flashes throughout. 2D cel-animation look, chibi-leaning 4–5 heads tall, not photorealistic, not 3D render, not painterly.
+</code></pre>
+<h3 id="38">3.8 排除项（写进提示词的「不要」）</h3>
+<pre><code>不要写实或 3D 渲染的质感；不要厚涂/水彩/油画笔触；不要黑色线稿（线稿必须是深蓝紫彩色线）；不要柔和的自然肤色（皮肤要偏粉紫、亮面过曝）；不要平滑渐变的漫画网点以外的纹理；不要出现平台水印、UP 主名、字幕条、额外的角色或路人；不要改变人物的脸、发型、服装；不要把荧光黄青的鲨鱼画成写实鲨鱼。
+</code></pre>
+<hr>
+<h2 id="4">4. 角色设计拆解（部位表 + 部位提示词）</h2>
+<p><strong>角色</strong>：「七海Nana7mi」，身份标签「鲨鱼武士」（片中 UI 写的是 [鲨鱼武士]，台词标签「脆鲨——」「撕碎一切!」）。</p>
+<p><strong>方位约定：本手册里的「左 / 右」都是观众看画面的左右。</strong> 例如「左侧鬓发」是画面左边那一侧。</p>
+<table>
+<thead>
+<tr>
+<th>部位</th>
+<th>看到的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发型</td>
+<td>栗棕色短波波头，钝直刘海齐眉；左侧鬓发尖端外翘，鬓发内层有钴蓝色挑染；头顶有锯齿状闪电高光；脑后高位长马尾，带网点暗部</td>
+</tr>
+<tr>
+<td>发饰</td>
+<td>左：细长银色闪电形发夹；右额前：较大的银灰色弯月/鲨鱼鳍形金属发饰，下端挂橙色圆形小挂件；马尾根部：黑色大蝴蝶结，上贴红色标签</td>
+</tr>
+<tr>
+<td>脸</td>
+<td>琥珀橙黄色上挑眼，深紫色粗眼线，露出一颗尖虎牙的挑衅微笑，尖下巴，腮红</td>
+</tr>
+<tr>
+<td>服装</td>
+<td>黑色无袖高叉紧身泳衣式战斗服，胸腰处多条蓝色束带与银扣，颈后黑织带印白字 "CHAINSAW"，肩带缠黄黑 "DANGER" 胶带</td>
+</tr>
+<tr>
+<td>手臂</td>
+<td>一只手臂黑色长手套袖（带黄色小标签 "D"）+ 银色圆环尖刺护腕；上臂靠肘处有冰蓝色水晶护饰；另一侧手臂裸露</td>
+</tr>
+<tr>
+<td>腿</td>
+<td>一条腿裸露、屈膝、赤足，大腿套青色尖刺荆棘腿环；另一条腿穿深海军蓝过膝长靴，大腿上黄黑 "DANGER" 胶带交叉缠绕、红色标签</td>
+</tr>
+<tr>
+<td>披风</td>
+<td>腰后黑色鲨鱼鳍/蝙蝠翼形短披风，2–3 片尖翼，带黄色月牙高光</td>
+</tr>
+<tr>
+<td>武器</td>
+<td>黑色巨剑，剑柄处银色尖刺护手；剑头连着一枚大圆锯盘（淡紫蓝盘面，黄色星形齿描边，橙色涂鸦签名，黄色火焰环）</td>
+</tr>
+<tr>
+<td>伴随元素</td>
+<td>左侧巨大的荧光黄青鲨鱼剪影；身后白色冰水大浪；脚下蓝紫色冰锥群</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">部位提示词（每条都可单独当生图提示词，或嵌进视频提示词）</h3>
+<p>使用方法：在每条前面加 §3.7 的画风锚点句；参考图用对应的 P 文件。</p>
+<hr>
+<p><strong>P01 · 头发·刘海·蓝色内挑染</strong> <img src="parts/P01_hair_bangs_blueunder.png" width="200"></p>
+<pre><code>栗棕色短波波头，钝直刘海齐眉，暗部 #6F3761、中间调 #9C619A、紫色反光高光 #C08BD5；头顶有一道锯齿状闪电形洋红高光；左侧鬓发尖端外翘成小尖角，鬓发内层挑染饱和钴蓝色 #2A1FA8；头发用 2–3 阶平涂色块，发尖锐利，外缘深蓝紫色手绘轮廓线加青蓝色错位描边。
+</code></pre>
+<p><strong>P02 · 高马尾·黑蝴蝶结·红标签</strong> <img src="parts/P02_ponytail_bow_redtag.png" width="200"></p>
+<pre><code>脑后高位长马尾，发根处深紫暗部带网点（halftone）纹理；马尾根部系一个大号深海军蓝黑色蝴蝶结，边缘洋红描边，蝴蝶结上贴一块红色 #C8102E 标签，标签上有黑色粗体图案文字（不可读）；马尾蓬松，向右后上方飘起，发梢分叉成尖锐的波浪。
+</code></pre>
+<p><strong>P03 · 发饰（鲨鱼鳍发夹 + 闪电发夹）</strong> <img src="parts/P03_hairpins_shark_lightning.png" width="200"></p>
+<pre><code>右额前一枚较大的银灰色弯月/鲨鱼鳍形金属发饰，内弧带锯齿与深色纹路，下端挂一颗橙色圆形小挂件（上有暗色笑脸纹，像南瓜灯）；左侧鬓发处一枚细长的银色闪电形发夹；金属用冷灰色块加大块白色硬边高光，深蓝紫色轮廓线。
+</code></pre>
+<p><strong>P04 · 眼睛与笑容</strong> <img src="parts/P04_eyes_smile_fang.png" width="200"></p>
+<pre><code>上挑的锐利大眼，琥珀橙黄色虹膜（#F5A623～#FFC857），深紫色粗上眼线与上睫毛，白色星点高光；眉毛被刘海遮住；嘴角上扬的自信挑衅微笑，露出一颗尖尖的虎牙（鲨鱼牙）；脸颊有轻微洋红腮红，下巴尖；线条锐利干净。
+</code></pre>
+<p><strong>P05 · 黑色袖子·D 标签·尖刺护腕</strong> <img src="parts/P05_sleeve_Dtag_spikecuff.png" width="200"></p>
+<pre><code>黑色 #1A1033 长手套袖，从手腕到肘部，表面有蓝紫色边缘高光，袖上有两块黄色小标签（一块带黑色字母 &quot;D&quot;，另一块带黑色方形标记）；手腕处戴银灰色圆环形护腕，环上长着 5 根圆锥形尖刺，青蓝色边缘光；这只手握在黑色剑柄上。
+</code></pre>
+<p><strong>P06 · 冰晶护腕</strong> <img src="parts/P06_ice_crystal_gauntlet.png" width="200"></p>
+<pre><code>手臂靠近肘部的位置装饰着半透明冰蓝色（#AFFAF9 / #E8FCFE）水晶碎片，棱面切割的硬边高光，像结冰的护臂，边缘有白色高光线和淡紫色阴影。
+</code></pre>
+<p><strong>P07 · 躯干·紧身战斗服·束带</strong> <img src="parts/P07_torso_leotard_straps.png" width="200"></p>
+<pre><code>黑色漆皮（latex）质感的无袖高叉紧身泳衣式战斗服，深海军蓝黑 #27185D 色块配电蓝色高光边；胸前与腰侧有多条细蓝色束带交叉，带银色小方扣；后颈黑色织带上印白色小字 &quot;CHAINSAW&quot;，肩带上缠黄黑 &quot;DANGER&quot; 胶带；肩膀裸露，皮肤近白浅粉，洋红色轮廓光。
+</code></pre>
+<p><strong>P08 · 尖刺荆棘腿环</strong> <img src="parts/P08_thigh_garter_spiked.png" width="200"></p>
+<pre><code>裸露的屈膝腿大腿根部套一圈青蓝色 #7AE0F0 的尖刺荆棘腿环（像带刺的锁链），环上布满银灰色圆锥尖刺，边缘有白色高光，深蓝紫色轮廓线。
+</code></pre>
+<p><strong>P09 · 腰后鲨鱼鳍披风</strong> <img src="parts/P09_hip_shark_fin_cape.png" width="200"></p>
+<pre><code>腰后挂着黑色的、带锯齿边缘的鲨鱼鳍/蝙蝠翼形短披风，2–3 片尖翼，深蓝黑色，边缘蓝色轮廓线，翼面上有一道黄色月牙形高光；随着动作向后飘。
+</code></pre>
+<p><strong>P10 · 剑柄与尖刺护手</strong> <img src="parts/P10_sword_hilt_spikeguard.png" width="200"></p>
+<pre><code>黑色巨剑的剑柄处有一枚银灰色圆环形尖刺护手（5–6 根圆锥尖刺），青蓝色光边；黑色握柄与剑身，剑身边缘带蓝色细线和黄色火焰/能量线。
+</code></pre>
+<p><strong>P11 · 长靴·DANGER 胶带·红标签</strong> <img src="parts/P11_boot_danger_tape.png" width="200"></p>
+<pre><code>一条腿穿深海军蓝（#27185D 到 #4933A4 渐变）过膝长靴，亮面贴腿质感，靴筒上有银灰色小尖刺；大腿上部有两条黄黑斜纹 &quot;DANGER&quot; 警戒胶带呈 X 形交叉缠绕，上端有一块红底白字的标签贴片（字不可读）；皮肤与靴子都有洋红色轮廓光。
+</code></pre>
+<p><strong>P12 · 裸腿·赤足</strong> <img src="parts/P12_bare_leg_foot.png" width="200"></p>
+<pre><code>另一条腿裸露，屈膝抬起，皮肤近白浅粉 #FCF1F5 加洋红色轮廓光，膝盖与小腿是圆润的大块面，赤足脚尖朝下，脚趾用简洁的线条表现。
+</code></pre>
+<hr>
+<h2 id="5-ui">5. 道具·特效·版式·UI 拆解（部位提示词）</h2>
+<p><strong>P13 · 圆锯盘（盘面与涂鸦签名）</strong> <img src="parts/P13_sawblade_graffiti_orange.png" width="200"> <img src="parts/R04_sawblade_disc.png" width="140"></p>
+<pre><code>巨大的圆锯盘：盘面淡紫蓝 #7879C3，中间是同心圆凹凸的圆形盘心，外围一圈星形锯齿，用黄色 #F1FE97 细线描边，盘面下方偏左有一处橙色 #FF9A2E 的手写涂鸦签名，顶部有一小块洋红色标记；盘外是黄白色火焰环（黄 #FDFF8F、白色核心、青色外缘，火焰舌头呈尖锐的弧形）；盘后还有一层略模糊的紫色齿轮；盘的下方有一根黑色剑身带蓝色边斜穿。
+</code></pre>
+<p><strong>P14 · 荧光黄青鲨鱼</strong> <img src="parts/P14_shark_silhouette_cyan_yellow.png" width="200"> <img src="parts/R05_shark_mouth.png" width="140"></p>
+<pre><code>巨大的扁平 2D 涂鸦风鲨鱼剪影：荧光黄 #FDFF8F 色块，荧光青 #7AFEF4 粗描边，张嘴露出两排青色锯齿牙，牙面带水平条纹网点，眼睛是白青色椭圆带高光，鱼身有少量网点和细青线；不是写实鲨鱼，像街头喷漆贴纸。
+</code></pre>
+<p><strong>P15 · 水花与冰锥</strong> <img src="parts/P15_wave_ice_shards_bottom.png" width="200"></p>
+<pre><code>画面下方是向上突起的锐利冰锥群与水花：蓝紫渐变（#4A5BDB 到 #8D82D7）的长尖三角锥，边缘有青色 #7AFEF4 高光；层叠的白色浪花带淡蓝紫阴影，动势从左下向右上。
+</code></pre>
+<p><strong>P16 · 白色超粗窄体大字背景</strong> <img src="parts/P16_bigtype_VIRTUAL.png" width="200"> <img src="parts/R06_bg_bigtype.png" width="140"></p>
+<pre><code>薰衣草紫 #D990FA 渐变底，叠极细白色网格线；白色 #FEFDFE 超粗窄体无衬线大字 &quot;VIRTUAL&quot; 在上、&quot;CIRCLE&quot; 在下，字高约占画面的 20%，字母紧凑，局部被前景人物遮挡，带轻微横向扫描线与错位。
+</code></pre>
+<p><strong>R07 · 竖排大字「NANA7MI」</strong> <img src="parts/R07_vertical_nana7mi.png" width="140"></p>
+<pre><code>深梅紫 #70006A 的超粗窄体大字 &quot;NANA7MI&quot;，顺时针旋转 90° 自上而下读，贴画面右缘，横向占 x 395–700，纵向 y 450–1240；出现时先深色、再浅蓝重影一帧、再定位。
+</code></pre>
+<p><strong>P17 · 右上角铭牌</strong> <img src="parts/P17_nameplate.png" width="240"></p>
+<pre><code>右上角深海军蓝 #04073C 矩形铭牌，小字「— [鲨鱼武士]」白色，下方大字「七海Nana7mi」白色粗体无衬线（约 44 px 高）；铭牌左上有一小段洋红色角标，右侧有洋红色竖条，右上角有两行极小的 &quot;VIRTUAL CIRCLE&quot;；边缘带轻微横向故障条纹；位置约 x 291–709，y 67–155。
+</code></pre>
+<p><strong>P18 · 左侧 VTYPE 标签组</strong> <img src="parts/P18_vtype_tags.png" width="200"></p>
+<pre><code>左侧三条信息：深海军蓝矩形标签「▬ VTYPE」白色粗体；其下一行半透明白色大字「[ 鲨鱼武士 ]」；再下面两条深海军蓝标签「// 脆鲨——」与「// 撕碎一切!」，白字，前缀斜线 //；位置约 x 48–175，y 757–915。
+</code></pre>
+<p><strong>P19 · 右下角图标行</strong> <img src="parts/P19_bottom_right_icons.png" width="200"></p>
+<pre><code>画面右下角一排四个白色细线小图标（准星、方框、叉、方块）加微缩的 &quot;VIRTUAL CIRCLE&quot; 字样，下方一条细洋红线；位置约 x 545–710，y 1225–1275。
+</code></pre>
+<p><strong>P25 · LOGO「虚环」</strong> <img src="parts/P25_logo_closeup.png" width="240"> <img src="parts/R08_logo.png" width="110"></p>
+<pre><code>黑底正中略偏上的 LOGO：银白铬质、斜体手写感的锐利美术字「虚环」，笔画带长尾撇出，字面从纯白到银灰渐变像金属；一条椭圆环形轨道线从左上绕过文字到右下，渐变从银白到淡灰，右下端有一颗四角星；文字下方是细线胶囊框，内为极小的斜体灰色 &quot;VIRTUAL CIRCLE&quot;；整体宽约 55% 画面，中心约在画面 50% 宽、49% 高处。
+</code></pre>
+<p><strong>P26 · LOGO 显形时的彩虹轨道</strong> <img src="parts/P26_logo_arc_rgb.png" width="240"></p>
+<pre><code>LOGO 显形过程：字面白色，字边有黄/洋红/青的 RGB 色差偏移；一道彩虹渐变的环形轨道线从左上绕过文字扫向右下，渐变从左上的淡黄白过渡到右下的蓝紫；左上先出现一颗紫色四角星火花带短彩色拖尾。
+</code></pre>
+<p><strong>P20 · 片尾粉红胶囊标签</strong> <img src="parts/P20_endcard_pill.png" width="240"></p>
+<pre><code>粉红 #C3005F 矩形胶囊标签，两端是像素棋盘格（粉/黑）锯齿边，内为白色小号粗体字「虚环「满月回」测试火热招募中」；位置约 x 210–509，y 520–545。
+</code></pre>
+<p><strong>P21 · 片尾主标题</strong> <img src="parts/P21_endcard_headline.png" width="240"></p>
+<pre><code>白色 #FAF6FA 重磅黑体「组建你的战斗偶像天团」，字宽约 563 px，居中（x 78–641，y 602–655），带极淡的粉紫错位阴影（色差），字面略有扫描线；背后是暗灰色的 &quot;VIRTUAL CIRCLE&quot; 超粗窄体幽灵大字。
+</code></pre>
+<p><strong>P22 · 片尾十字与棋盘格圆点</strong> <img src="parts/P22_endcard_plus_ball.png" width="140"></p>
+<pre><code>纯黑底上：左上方 (94–123, 218–247) 一个粉红 #DF007E 像素风 &quot;+&quot; 十字；右下方 (580–623, 1015–1058) 一个粉红/黑色 4×4 像素方格组成的棋盘格圆点（直径约 43 px）。
+</code></pre>
+<p><strong>P23 · 片尾顶部极暗 UI</strong> <img src="parts/P23_endcard_corner_ui_top.png" width="240"></p>
+<pre><code>黑底上的极低对比度暗灰 UI：左上角两个小箭头图标「↘↘」与方框「⇲」，右上角一组三个方框小图标，左中一条暗灰矩形条。
+</code></pre>
+<p><strong>P24 · 片尾右下角极暗 UI</strong> <img src="parts/P24_endcard_corner_ui_bottom.png" width="200"></p>
+<pre><code>右下角极暗灰的微型图标排与不可读的微缩小字，以及右侧竖向几个小圆点。
+</code></pre>
+<hr>
+<h2 id="6-10">6. 参考图槽位（建议一次喂这 10 张）</h2>
+<blockquote>
+<p>Seedance 2.5 官方指南推荐主体参考图 1–8 张，上限 30 张。超过推荐值还能用，但稳定性会下降。<strong>同一主体的不同视角要分开放，不要拼成一张拼贴图。</strong> 这里的 10 张是不同用途的（人物 / 武器 / 版式 / 文字），可以按需删减。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>槽位</th>
+<th>文件（<code>parts\</code>）</th>
+<th>它定义什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@图片1</code></td>
+<td><code>R01_hero_fullbody_noUI.png</code></td>
+<td><strong>主角全身 + 整体画风基准</strong>（UI 已修补去除，边缘略糊；原版带 UI 见 <code>R01b_hero_fullbody_withUI.png</code>）</td>
+</tr>
+<tr>
+<td><code>@图片2</code></td>
+<td><code>R02_face_closeup.png</code></td>
+<td>脸部与发饰细节</td>
+</tr>
+<tr>
+<td><code>@图片3</code></td>
+<td><code>R03_legs_closeup.png</code></td>
+<td>腿部：裸腿 + 腿环 / 长靴 + DANGER 胶带</td>
+</tr>
+<tr>
+<td><code>@图片4</code></td>
+<td><code>R04_sawblade_disc.png</code></td>
+<td>圆锯盘武器与黄色火焰环</td>
+</tr>
+<tr>
+<td><code>@图片5</code></td>
+<td><code>R05_shark_mouth.png</code></td>
+<td>鲨鱼的配色、笔触与锯齿牙</td>
+</tr>
+<tr>
+<td><code>@图片6</code></td>
+<td><code>R06_bg_bigtype.png</code></td>
+<td>开场紫色渐变底 + 白色大字版式</td>
+</tr>
+<tr>
+<td><code>@图片7</code></td>
+<td><code>R07_vertical_nana7mi.png</code></td>
+<td>竖排深梅紫大字 + 角色局部</td>
+</tr>
+<tr>
+<td><code>@图片8</code></td>
+<td><code>R08_logo.png</code></td>
+<td>「虚环」LOGO（黑底）</td>
+</tr>
+<tr>
+<td><code>@图片9</code></td>
+<td><code>R09_endcard.png</code></td>
+<td>片尾卡版式</td>
+</tr>
+<tr>
+<td><code>@图片10</code></td>
+<td><code>R10_ui_kit.png</code></td>
+<td>UI 组件（铭牌、VTYPE 标签、图标行）</td>
+</tr>
+</tbody>
+</table>
+<p>每张图在提示词里都要写清<strong>它负责什么</strong>；官方指南特别指出「@图片1~4 分别定义四个角色」这种写法说不清对应关系，要逐一映射。</p>
+<hr>
+<h2 id="7-15">7. 总提示词 · 完整版（一次出 15 秒）</h2>
+<p>生成设置：<strong>9:16 · 15 秒 · 30fps · 最高分辨率</strong>；参考图按 §6 的顺序喂入。</p>
+<pre><code>竖屏 9:16，15 秒，30fps。日系二次元游戏角色宣传 PV，快切包装风，节奏约 89 BPM（每 0.67 秒一个重拍），所有切点都踩在重拍上。全程 2D 赛璐珞动画质感，不要写实、不要 3D 渲染、不要厚涂。画面里不要出现任何平台水印、UP 主名或字幕条。
+
+【画风】高饱和霓虹波普风日系二次元赛璐珞动画：深蓝紫色手绘彩色轮廓线（入笔收笔有粗细变化，转折略毛躁），外加青蓝与洋红错位的色差描边；皮肤以近白浅粉作亮面、饱和洋红紫作硬边阴影、洋红色边缘轮廓光；栗棕色头发 2–3 阶平涂色块，带锯齿状闪电形高光和网点纹理；黑色服装是深海军蓝黑的漆皮质感，带电蓝色边缘高光；背景为薰衣草紫 #D990FA 到近白的垂直渐变，叠极细白色网格线、白色超粗窄体大字、荧光黄 #FDFF8F 与荧光青 #7AFEF4 的扁平涂鸦色块、锐利的蓝紫冰锥与白色水花；全程带横向扫描线、RGB 通道错位、块状故障与过曝白闪。偏 Q 的 4–5 头身比例。
+
+【参考图用途】
+@图片1 定义主角（全身定格图）：脸型、栗棕色短波波头与蓝色内挑染、高马尾与黑色蝴蝶结、银色发饰、黑色高叉紧身泳衣式战斗服、黑色长手套袖、荆棘腿环、过膝长靴、黑色鲨鱼鳍披风、扛在肩上的黑色巨剑与圆锯盘、左侧荧光黄青鲨鱼剪影、蓝紫冰锥与水花，同时定义全片的画风与配色。全片从头到尾必须是同一个人物，脸、发型、服装、比例保持一致。
+@图片2 定义脸部特写：琥珀橙色上挑眼、带尖牙的挑衅微笑、钝刘海加锯齿闪电高光、银色鲨鱼鳍发夹与闪电发夹、深蓝紫彩色轮廓线。
+@图片3 定义腿部特写：一条裸露屈膝腿加青色尖刺腿环，另一条深海军蓝过膝长靴加黄黑 &quot;DANGER&quot; 胶带 X 形缠绕与红色标签。
+@图片4 定义圆锯盘：淡紫蓝星形齿轮盘面、黄色描边、橙色涂鸦签名、黄白色火焰环。
+@图片5 定义鲨鱼的配色与笔触：荧光黄鱼身、荧光青粗轮廓与锯齿牙、水平条纹网点。
+@图片6 定义开场背景与版式：薰衣草紫渐变底、细白网格线、白色超粗窄体 &quot;VIRTUAL CIRCLE&quot; 大字。
+@图片7 定义竖排大字：深梅紫 &quot;NANA7MI&quot;，顺时针旋转 90°，贴右缘，并给出角色局部特写的画法。
+@图片8 定义 LOGO：银白铬质斜体「虚环」加环形轨道线与四角星，下方 &quot;VIRTUAL CIRCLE&quot; 胶囊框。
+@图片9 定义片尾卡：纯黑底、粉红像素边胶囊标签、白色粗体标题、粉红十字与棋盘格圆点、暗灰 &quot;VIRTUAL CIRCLE&quot; 幽灵大字。
+@图片10 定义 UI 组件：深海军蓝铭牌、VTYPE 标签组、右下角图标行。
+
+【分镜】
+0.0–0.1 秒：只有薰衣草紫渐变底（上方 #D990FA，向下渐变到近白 #F5EFFD），极淡的白色细网格线，画面静止。
+0.1–0.9 秒：深梅紫 #70006A 的超粗窄体竖排大字 &quot;NANA7MI&quot;（顺时针旋转 90° 自上而下读，纵向占画面 35%–97%，贴右缘）以故障方式闪现：先深梅紫，再浅蓝重影一帧，再定位。同时镜头从上向下极速快摇，掠过角色的局部超近特写：栗棕色发丝带青色高光、黑色巨剑拖着黄色火焰、银色尖刺护手、袖口 &quot;DANGER&quot; 黄黑胶带、腰间蓝色束带与黑色鲨鱼鳍披风、粉色大腿。画面持续有横向扫描线撕裂、色块错位、RGB 通道分离；0.5 秒闪一帧青蓝反色，0.6 秒闪一帧洋红反色；0.87 秒动态模糊急甩，切走。
+0.9–2.0 秒：回到干净紫底，右上方出现白色超粗窄体大字 &quot;VIRTUAL&quot;，下一行 &quot;CIRCLE&quot;，被人物遮挡一部分。人物的赤足从右上角入画，深海军蓝过膝长靴腿自右上向左下斜扫，带明显动态模糊。随后稳定在腿部特写（1.3–1.8 秒，缓慢推近）：裸露屈膝腿套青色尖刺腿环，另一腿的靴子上黄黑 DANGER 胶带 X 形缠绕、红色标签。1.8–2.0 秒向上急甩，RGB 分离加动态模糊，溶成空紫底。
+2.0–2.2 秒：空紫底闪一下（无主体，仅淡网格）。
+2.2–3.5 秒：先是持剑的手臂从右侧横着入画（黑色长袖、&quot;D&quot; 黄色标签、银色尖刺护手、青色冰晶护腕），然后脸部入画：2.3 秒起面部居画面右上，微侧脸，琥珀橙色眼睛直视镜头，露出带尖牙的挑衅微笑。2.5–3.3 秒保持，发丝与高马尾轻微摆动，镜头极慢推近，左后方露出白色大字局部。3.3–3.5 秒头快速转向，镜头同向甩动，长发被拉成向右的拖尾，混入青蓝与洋红速度线。
+3.5–4.9 秒：甩镜转入巨大的圆锯盘特写：淡紫蓝星形齿轮盘面带黄色描边，盘心是同心圆，盘面下方有橙色涂鸦签名，外圈是黄白色火焰环加青色边缘，盘后有一张略模糊的紫色齿轮，左下一根黑色剑身带蓝边斜穿；顶部有白色 &quot;VIRTUAL&quot; 大字。圆盘缓慢旋转，火焰舌头抖动，镜头缓慢推近；4.85 秒起急速变焦拉近，被动态模糊吞没。
+4.9–6.4 秒：硬切到几乎纯白的画面，顶部一条薰衣草紫带，带里有细白竖向速度线，散落青色与黄色的小三角形碎片。一条荧光黄加荧光青的鲨鱼从左下斜冲向右上，越来越大，带强烈径向模糊；5.7–6.0 秒鲨鱼张口冲镜头：黄色上颚、青色粗轮廓、青色锯齿牙带水平条纹网点、白青色眼睛带高光，周围有淡紫椭圆泡泡；6.0–6.2 秒青黄色洪流淹没画面；6.3 秒淡黄底上一条白青色闪电 &quot;W&quot; 折线横穿；6.4 秒闪成纯白。
+6.5–9.7 秒：从白闪里，主角全身定格画面（以 @图片1 为准）从右侧快速滑入并略放大，定在画面中偏左：跃起的姿势，黑色巨剑扛在肩后，笑着看向镜头，高马尾与黑色蝴蝶结飘起。背景顶部薰衣草紫、底部白色；顶部一排浅薰衣草色的大号 &quot;nana7mi&quot; 幽灵字；左侧是巨大的荧光黄青鲨鱼剪影，张嘴露出锯齿牙；右侧是黄色火焰环的圆锯盘；身后是白色蓝紫冰水大浪，脚下是向上突起的蓝紫冰锥。UI 依次开机（按 @图片10 的样式）：6.5–6.9 秒左侧深海军蓝标签条先空后填字，依次是「VTYPE」、半透明「[ 鲨鱼武士 ]」、「// 脆鲨——」、「// 撕碎一切!」；7.2–7.5 秒右上角深海军蓝铭牌先出空条，再打出小字「[鲨鱼武士]」与大字「七海Nana7mi」；右下角小图标行与 &quot;VIRTUAL CIRCLE&quot; 微缩字。7.0–9.5 秒角色保持动画：发丝、马尾和披风持续摆动，镜头极慢推近；9.2 秒眨一下眼（左眼闭，仍在笑）。9.55–9.7 秒整个画面横向撕裂、蓝色切片位移、重影，然后硬切黑。
+9.8–10.1 秒：纯黑，带极淡扫描线。
+10.1–12.1 秒：黑场上，10.2 秒一条细长的发光波浪线（白芯带洋红/紫色光晕）从左向右划过；10.3–10.5 秒线条碎成粒子，「虚环」两字以故障方式显形（先只有洋红色轮廓，左上角一颗紫色四角星火花）；10.7–11.2 秒字体变白，边缘有黄/洋红/青的 RGB 偏移，一道彩虹渐变的环形轨道线从左上绕过文字扫向右下；11.3 秒轨道线定型，下方出现 &quot;VIRTUAL CIRCLE&quot; 胶囊框；11.5–12.1 秒整体变为银白铬质质感并静止。LOGO 以 @图片8 为准，位于画面正中略偏上（中心约 50% 宽、49% 高），宽约 55%。
+12.1–15.0 秒：硬切到纯黑片尾卡（以 @图片9 为准）：中央偏上一枚粉红 #C3005F 像素边胶囊标签，白字「虚环「满月回」测试火热招募中」；其下白色粗体大标题「组建你的战斗偶像天团」（带极淡的粉紫错位阴影）；背景是极暗灰色的 &quot;VIRTUAL CIRCLE&quot; 幽灵大字；左上方一个粉红像素十字 &quot;+&quot;，右下方一个粉红棋盘格圆点；四周有极淡的灰色 UI 图标和微缩字。12.2–12.5 秒标题出现水平扫描线撕裂故障，12.8 秒与 13.5 秒各闪一次小故障（粉红圆点变成闪电形），13.7–14.0 秒几个灰白色 &quot;×&quot; 与 &quot;+&quot; 十字标记短暂闪现，其余时间画面静止到结束。
+
+【音频】(电子流行 / 未来贝斯风格的 BGM，约 89 BPM，每 0.67 秒一个带下坠音高的重鼓点，0.17 秒有一个很强的开场重击；3.3–4.9 秒能量持续攀升，4.9 秒达到全片最响；6.0–6.5 秒一段宽带噪声上扬后重拍落下；6.5–9.5 秒保持高能；9.7 秒音乐骤停；10 秒起只剩安静的合成器长音垫，带轻微低频嗡鸣，12.5 秒一个短促的故障提示音，13.1 秒淡出，最后约 2 秒无声) &lt;每个切点一声短促的 whoosh；0.5 与 0.6 秒的故障电流声；4.9 秒的低频冲击加空气爆裂声；6.4 秒闪白处一声高频扫过的嘶声；9.6 秒的 glitch 撕裂声&gt;
+
+画面中的文字（原样写，不要改字）：【七海Nana7mi】【鲨鱼武士】【脆鲨——】【撕碎一切!】【VTYPE】【虚环「满月回」测试火热招募中】【组建你的战斗偶像天团】
+
+保持：同一个人物从头到尾脸、发型、服装、比例不变；画风始终是 2D 赛璐珞彩色线稿；不要出现任何平台水印；不要增加额外角色。
+</code></pre>
+<hr>
+<h2 id="8-1100">8. 总提示词 · 精简版（字数受限的平台用，约 1100 字）</h2>
+<pre><code>竖屏9:16，15秒，日系二次元游戏角色宣传PV，快切+故障包装，约89BPM，切点踩鼓点。画风：高饱和霓虹波普赛璐珞，深蓝紫彩色手绘轮廓线+青/洋红色差错位描边，皮肤近白浅粉亮面+洋红紫硬边阴影+洋红轮廓光，栗棕发2–3阶平涂+锯齿闪电高光+网点，黑色漆皮服装带电蓝边光，薰衣草紫#D990FA到近白渐变底+细白网格+白色超粗窄体大字+荧光黄#FDFF8F/荧光青#7AFEF4涂鸦鲨鱼，全程横向扫描线/RGB错位/块状故障/过曝白闪；2D赛璐珞质感，偏Q的4–5头身，非写实非3D；不要平台水印。
+@图片1主角与画风基准（全片同一人物），@图片2脸，@图片3腿，@图片4圆锯盘，@图片5鲨鱼，@图片6背景版式，@图片7竖排字，@图片8LOGO，@图片9片尾卡，@图片10UI。
+0–0.9 紫渐变底，深梅紫竖排大字&quot;NANA7MI&quot;(顺时针90°，贴右缘)故障闪现，镜头极速下摇掠过发丝/黑色巨剑黄火焰/DANGER胶带/鲨鱼鳍披风的局部特写，扫描线撕裂+RGB分离，0.5青反色0.6洋红反色。
+0.9–2.0 白色大字&quot;VIRTUAL CIRCLE&quot;背景，赤足与深蓝过膝长靴腿斜扫入画，腿部特写（青色尖刺腿环、黄黑DANGER胶带X形），向上急甩模糊。
+2.0–2.2 空紫底闪。
+2.2–3.5 持剑手臂与脸入画，微侧脸，琥珀眼直视镜头，带尖牙的挑衅微笑，发丝摆动，3.3起甩头，长发拖尾。
+3.5–4.9 圆锯盘特写：淡紫蓝星形齿轮盘+黄描边+橙涂鸦+黄白火焰环，缓旋缓推，4.85急变焦模糊。
+4.9–6.4 白底+三角碎片+速度线，荧光黄青鲨鱼斜冲镜头、张口锯齿牙，青黄洪流，白青闪电W折线，闪白。
+6.5–9.7 主角全身定格（跃起扛巨剑，微笑），左巨鲨剪影，右火焰圆锯盘，身后蓝紫冰水浪与冰锥；UI依次开机：左&quot;VTYPE/[鲨鱼武士]/// 脆鲨——/// 撕碎一切!&quot;，右上铭牌&quot;[鲨鱼武士]七海Nana7mi&quot;；9.2眨眼；9.55撕裂故障后切黑。
+9.8–10.1 黑场。10.1–12.1 黑底细光线划过→&quot;虚环&quot;故障显形+彩虹环绕轨道线→银白铬质LOGO&quot;虚环/VIRTUAL CIRCLE&quot;。
+12.1–15 黑底片尾卡：粉红像素胶囊&quot;虚环「满月回」测试火热招募中&quot;，白色粗体&quot;组建你的战斗偶像天团&quot;，粉红十字与棋盘格圆点，暗灰&quot;VIRTUAL CIRCLE&quot;幽灵字，12.2/12.8/13.5小故障，之后静止。
+音频：(89BPM电子重拍BGM，4.9最响，9.7骤停，10秒起安静合成器垫，13.1淡出) &lt;切点whoosh、故障电流声、低频冲击&gt;
+</code></pre>
+<hr>
+<h2 id="9">9. 分三段生成（最稳）</h2>
+<p>Seedance 2.5 一次最长 30 秒，15 秒不需要分段；分段只是为了<strong>每段指令更少、更不容易漏镜头</strong>。三段各约 5 秒，切点本身就是原片的硬切（4.9 秒急变焦→白闪，9.8 秒故障→黑场），拼接后不会露馅。</p>
+<h3 id="10049">段 1：0.0–4.9 秒（紫底开场 → 腿 → 脸 → 圆盘）</h3>
+<p>参考图：<code>@图片1</code>、<code>@图片2</code>、<code>@图片3</code>、<code>@图片4</code>、<code>@图片6</code>、<code>@图片7</code>；时长 5 秒（拼接时裁掉最后 0.1 秒）。</p>
+<pre><code>竖屏 9:16，5 秒，日系二次元角色宣传 PV 开场，快切包装，约 89 BPM，切点踩重拍，2D 赛璐珞动画质感，不要写实不要 3D，不要任何平台水印。
+@图片1 定义主角与画风基准（全程同一人物），@图片2 定义脸部与发饰，@图片3 定义腿部，@图片4 定义圆锯盘，@图片6 定义紫色渐变底与白色大字，@图片7 定义竖排大字与局部特写画法。
+【画风锚点句，见 §3.7】
+0–0.1 秒：薰衣草紫渐变底，极淡白网格，静止。
+0.1–0.9 秒：深梅紫 #70006A 超粗窄体竖排大字 &quot;NANA7MI&quot;（顺时针旋转 90°，贴右缘，纵向占 35%–97%）故障闪现（深色→浅蓝重影→定位）；镜头从上向下极速快摇，掠过角色局部超近特写（栗棕发丝、黑色巨剑黄火焰、银色尖刺护手、袖口 DANGER 胶带、蓝色束带与黑色鲨鱼鳍披风、粉色大腿）；横向扫描线撕裂、色块错位、RGB 分离；0.5 秒青蓝反色一帧，0.6 秒洋红反色一帧，0.87 秒动态模糊急甩。
+0.9–2.0 秒：干净紫底，右上白色超粗窄体 &quot;VIRTUAL&quot;/&quot;CIRCLE&quot; 大字；赤足与深蓝过膝长靴腿自右上向左下斜扫，随后腿部特写（裸腿青色尖刺腿环 + 靴子黄黑 DANGER 胶带 X 形 + 红标签），缓慢推近；1.8–2.0 秒向上急甩，RGB 分离，溶成空紫底。
+2.0–2.2 秒：空紫底闪。
+2.2–3.5 秒：持剑手臂横着入画，然后脸入画（微侧脸，琥珀橙眼直视镜头，带尖牙的挑衅微笑），发丝摆动，镜头极慢推近；3.3–3.5 秒头快速转向，长发拖尾，青蓝与洋红速度线。
+3.5–4.9 秒：甩镜转入圆锯盘特写（淡紫蓝星形齿轮盘面，黄色描边，橙色涂鸦签名，黄白火焰环，盘后紫色齿轮，左下黑色剑身），缓慢旋转与推近，4.85 秒起急速变焦拉近被动态模糊吞没。
+(电子重拍 BGM 约 89 BPM，0.17 秒强开场重击，3.3 秒起能量爬升) &lt;切点 whoosh，0.5/0.6 秒故障电流声，4.85 秒变焦冲击&gt;
+</code></pre>
+<h3 id="24998">段 2：4.9–9.8 秒（鲨鱼爆闪 → 主视觉定格）</h3>
+<p>参考图：<code>@图片1</code>、<code>@图片5</code>、<code>@图片10</code>；首帧建议用 <code>parts\R04_sawblade_disc.png</code> 的急变焦模糊版（或直接首帧写「白闪」）；时长 5 秒。</p>
+<pre><code>竖屏 9:16，5 秒，承接上一段（圆盘急变焦后硬切白闪），快切包装，约 89 BPM，2D 赛璐珞动画，不要写实不要 3D，不要任何平台水印。
+@图片1 定义主角、鲨鱼剪影、水花、冰锥与画风基准（全程同一人物），@图片5 定义鲨鱼配色与笔触，@图片10 定义 UI 组件样式。
+【画风锚点句，见 §3.7】
+0–1.5 秒：几乎纯白的画面，顶部一条薰衣草紫带（带细白竖向速度线），散落青色与黄色小三角形碎片；一条荧光黄加荧光青的鲨鱼从左下斜冲向右上，越来越大，强烈径向模糊；约 0.8–1.1 秒鲨鱼张口冲镜头（黄色上颚、青色粗轮廓、青色锯齿牙带水平条纹网点、白青色眼睛、淡紫椭圆泡泡）；约 1.1–1.3 秒青黄洪流淹没画面；约 1.4 秒淡黄底上一条白青色闪电 &quot;W&quot; 折线横穿；1.5 秒闪成纯白。
+1.5–4.8 秒：主角全身定格画面（以 @图片1 为准）从右侧快速滑入并略放大，定在中偏左；跃起姿势，黑色巨剑扛肩，笑看镜头，高马尾与黑色蝴蝶结飘起；背景顶部薰衣草紫、底部白色，顶部浅薰衣草色大号 &quot;nana7mi&quot; 幽灵字，左侧巨大荧光黄青鲨鱼剪影张嘴露锯齿牙，右侧黄色火焰环圆锯盘，身后白色蓝紫冰水大浪，脚下蓝紫冰锥。UI 依次开机：约 1.6–2.0 秒左侧深海军蓝标签条先空后填字（「VTYPE」、半透明「[ 鲨鱼武士 ]」、「// 脆鲨——」、「// 撕碎一切!」）；约 2.3–2.6 秒右上角深海军蓝铭牌先出空条再打出「[鲨鱼武士]」与「七海Nana7mi」；右下角图标行。约 2.1–4.6 秒发丝、马尾、披风持续摆动，镜头极慢推近；约 4.3 秒眨一下眼（左眼闭，仍在笑）。
+4.65–4.9 秒：整个画面横向撕裂，蓝色切片位移，重影，然后硬切黑。
+(电子重拍 BGM 约 89 BPM，起头是全片最响的冲击，约 1.4 秒一段宽带噪声上扬后重拍落下，之后保持高能，结尾 9.7 秒音乐骤停) &lt;白闪处高频嘶声，故障撕裂声&gt;
+画面文字原样写：【七海Nana7mi】【鲨鱼武士】【脆鲨——】【撕碎一切!】【VTYPE】
+</code></pre>
+<h3 id="398151-logo">段 3：9.8–15.1 秒（黑场 → LOGO → 片尾卡）</h3>
+<p>参考图：<code>@图片8</code>、<code>@图片9</code>；时长 5 秒（可多出 0.3 秒静帧，剪掉即可）。<strong>这一段文字最多，最建议后期合成真实 LOGO 和片尾卡（§12），模型生成的版本只作备选。</strong></p>
+<pre><code>竖屏 9:16，5 秒，纯黑底的 LOGO 揭幕 + 片尾卡，节奏从强烈转为安静。不要任何平台水印。
+@图片8 定义 LOGO（银白铬质斜体「虚环」+ 环形轨道线 + 四角星 + &quot;VIRTUAL CIRCLE&quot; 胶囊框），@图片9 定义片尾卡版式。
+0–0.3 秒：纯黑，极淡扫描线。
+0.3–2.3 秒：黑场上，0.4 秒一条细长的发光波浪线（白芯带洋红/紫色光晕）从左向右划过；0.5–0.7 秒线条碎成粒子，「虚环」两字以故障方式显形（先是洋红色轮廓，左上角一颗紫色四角星火花）；0.9–1.4 秒字变白、边缘有黄/洋红/青的 RGB 偏移，一道彩虹渐变的环形轨道线从左上绕过文字扫向右下；1.5 秒轨道线定型，下方出现 &quot;VIRTUAL CIRCLE&quot; 胶囊框；1.7–2.3 秒整体变为银白铬质质感并静止。LOGO 位于画面正中略偏上，宽约 55%。
+2.3–5.0 秒：硬切到纯黑片尾卡：中央偏上粉红 #C3005F 像素边胶囊标签，白字「虚环「满月回」测试火热招募中」；其下白色粗体大标题「组建你的战斗偶像天团」（带极淡粉紫错位阴影）；背景极暗灰 &quot;VIRTUAL CIRCLE&quot; 幽灵大字；左上粉红像素十字 &quot;+&quot;，右下粉红棋盘格圆点；四周极淡灰色 UI 图标与微缩字。2.4–2.7 秒标题水平扫描线撕裂故障；3.0 秒与 3.7 秒各一次小故障（圆点变闪电形）；3.9–4.2 秒几个灰白色 &quot;×&quot; 与 &quot;+&quot; 十字标记短暂闪现；其余静止。
+(只有安静的合成器长音垫，带轻微低频嗡鸣，2.7 秒处一个短促的故障提示音，约 3.3 秒淡出直到无声)
+画面文字原样写：【虚环】【VIRTUAL CIRCLE】【虚环「满月回」测试火热招募中】【组建你的战斗偶像天团】
+</code></pre>
+<hr>
+<h2 id="10-a-1">10. 视频参考版（路线 A：把原片当 <code>@视频1</code>）</h2>
+<p>素材：<code>dl_clean_ref.mp4</code>（15.13 秒，去水印版）；加 §6 的参考图。官方示例里有「参考 @视频 1 的运镜、镜头节奏」「编辑 @视频 1，保持人物、动作及画风不变，仅调整运镜」这类写法，下面的提示词沿用同样思路。</p>
+<p><strong>写法 A1：复刻运镜与节奏，角色与画面用参考图重画（推荐）</strong></p>
+<pre><code>参考 @视频1 的镜头运动、剪辑节奏、转场方式、故障特效、屏幕文字出现的时机与音乐节拍，逐秒复刻它的结构与时长（9:16，15 秒）。
+角色的外形、服装、武器与全片画风以 @图片1 为准（@图片2 脸部、@图片3 腿部、@图片4 圆锯盘、@图片5 鲨鱼为局部细节）；开场版式以 @图片6、@图片7 为准；UI 样式以 @图片10 为准；LOGO 以 @图片8 为准；片尾卡以 @图片9 为准。
+保持：@视频1 的每一个切点、每一次故障、每一段推拉摇移；人物、画风、配色、版式与参考图一致；全片同一人物。
+不要：不要出现任何平台水印或 UP 主名；不要改变镜头顺序；不要增加额外的角色或字幕；不要写实或 3D 质感。
+音频：沿用 @视频1 的节奏与能量曲线（约 89 BPM，4.9 秒最响，9.7 秒音乐骤停，10 秒起安静合成器垫，13.1 秒淡出）。
+</code></pre>
+<p><strong>写法 A2：结构复刻 + 文字补强</strong></p>
+<p>在 A1 后面接上 §7 里【分镜】中容易出偏差的段落（鲨鱼转场、UI 开机、LOGO 显形、片尾卡故障），并把 §3.7 的画风锚点句放在最前面。</p>
+<blockquote>
+<p>注意：官方页面明确说「在复杂运动的物理合理性、极多主体交互场景的稳定性上，模型仍有提升空间」。本片的故障、变焦、甩镜很密集，如果 A1 的结果在某一段跑偏，用 §9 的分段版单独重生成那一段。</p>
+</blockquote>
+<hr>
+<h2 id="11">11. 音频分析与音频提示词</h2>
+<p><strong>我无法「听」音频，只能从频谱和能量曲线推断。</strong> 下面的内容是推测，听感以你自己的耳朵为准。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>测得</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>采样</td>
+<td>48 kHz，立体声（左右相关系数 0.83，偏窄的立体声）</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>≈ 89 BPM（重拍间隔 ≈ 0.67 秒）；重拍时间：0.16、0.84、1.51、2.18、2.83、3.51、4.18、4.85、5.50、6.18、6.85、7.50、8.17、8.85、9.52</td>
+</tr>
+<tr>
+<td>开场</td>
+<td>0.12–0.17 秒有全片最强的瞬态（onset 强度≈10），之后是每拍一次的短促重击，频谱上有下坠音高的衰减尾</td>
+</tr>
+<tr>
+<td>能量曲线</td>
+<td>0–3 秒中等（RMS≈0.07–0.10）→ 3.3 秒起攀升 → <strong>4.85 秒峰值（RMS 0.31，全片最响）</strong> → 5.5 秒回落 → 6.3 秒第二个峰（0.24，宽带噪声上扬）→ 7–9.5 秒缓降（0.16→0.09）→ <strong>9.7 秒音乐骤停（降到 0.04）</strong> → 10–12.5 秒安静（0.02–0.03）→ 13.15 秒淡出到静音</td>
+</tr>
+<tr>
+<td>安静段</td>
+<td>10 秒起频谱上有稳定的水平线（≈500 Hz 及其泛音），是持续的合成器长音垫，带低频嗡鸣</td>
+</tr>
+<tr>
+<td>提示音</td>
+<td>12.5 秒有一个短促的瞬态（对应片尾标题的故障）</td>
+</tr>
+<tr>
+<td>结尾</td>
+<td>13.15 秒后完全无声，视频最后约 2 秒是静音</td>
+</tr>
+</tbody>
+</table>
+<p><strong>音频提示词</strong>（Seedance 2.5 官方指南里的写法：音乐用 <code>()</code>，音效用 <code>&lt;&gt;</code>，字幕/屏幕文字用 <code>【】</code>，对白用 <code>{}</code>；本片无对白）</p>
+<pre><code>(电子流行 / 未来贝斯风格的 BGM，约 89 BPM，每 0.67 秒一个带下坠音高的重鼓点，0.17 秒有一个很强的开场重击；3.3–4.9 秒能量持续攀升，4.9 秒达到全片最响；6.0–6.5 秒一段宽带噪声上扬后重拍落下；6.5–9.5 秒保持高能；9.7 秒音乐骤停；10 秒起只剩安静的合成器长音垫，带轻微低频嗡鸣，12.5 秒一个短促的故障提示音，13.1 秒淡出，最后约 2 秒无声)
+&lt;每个切点一声短促的 whoosh；0.5 与 0.6 秒的故障电流声；4.9 秒的低频冲击加空气爆裂声；6.4 秒闪白处一声高频扫过的嘶声；9.6 秒的 glitch 撕裂声；UI 开机时的短促电子哔声&gt;
+</code></pre>
+<hr>
+<h2 id="12">12. 核对表、常见偏差与后期清单</h2>
+<p><strong>生成后逐项核对（按时间点）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>核对点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1–0.3</td>
+<td>「NANA7MI」是不是深梅紫、顺时针转 90°、贴右缘；是不是拼写正确（N-A-N-A-7-M-I）</td>
+</tr>
+<tr>
+<td>0.3–0.9</td>
+<td>有没有「下摇掠过局部特写」，故障是不是扫描线撕裂 + RGB 分离，0.5 / 0.6 秒有没有青蓝 / 洋红反色闪</td>
+</tr>
+<tr>
+<td>0.9–2.0</td>
+<td>白色大字是 "VIRTUAL" 在上、"CIRCLE" 在下；腿部是「一腿裸露带腿环、一腿长靴带胶带」，不要两条腿都穿靴</td>
+</tr>
+<tr>
+<td>2.2–3.5</td>
+<td>脸是否对得上 @图片2（琥珀眼、尖虎牙、银色鲨鱼鳍发饰在<strong>右额前</strong>），3.3 秒有无甩头拖尾</td>
+</tr>
+<tr>
+<td>3.5–4.9</td>
+<td>圆盘是否是「淡紫蓝盘 + 黄色星形描边 + 橙色涂鸦 + 黄白火焰环」，4.85 秒有无急变焦</td>
+</tr>
+<tr>
+<td>4.9–6.4</td>
+<td>鲨鱼是荧光黄 + 荧光青扁平涂鸦风而不是写实；有无三角碎片与白色底；结尾是否闪成纯白</td>
+</tr>
+<tr>
+<td>6.5–9.7</td>
+<td>人物是否与 @图片1 一致；左巨鲨、右圆盘、身后冰水浪、脚下冰锥；UI 顺序（左标签先、右上铭牌后）；9.2 秒眨眼；9.55 秒撕裂后黑场</td>
+</tr>
+<tr>
+<td>10.1–12.1</td>
+<td>LOGO 是否是银白铬质，有无轨道线与四角星</td>
+</tr>
+<tr>
+<td>12.1–15</td>
+<td>标题、胶囊、十字、圆点位置；3 次小故障；之后是否静止；有无多余的水印</td>
+</tr>
+</tbody>
+</table>
+<p><strong>常见偏差与对策：</strong></p>
+<table>
+<thead>
+<tr>
+<th>偏差</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人物在不同镜头里脸 / 发色 / 服装漂移</td>
+<td>每个提示词都写「同一人物」；每段都喂 @图片1 与 @图片2；不要把多张人物图拼成一张</td>
+</tr>
+<tr>
+<td>屏幕文字写错（LOGO、标题、铭牌）</td>
+<td>用后期叠加真实文字；提示词里仍写出，作为位置与时机的占位</td>
+</tr>
+<tr>
+<td>画风变成写实 / 3D</td>
+<td>把 §3.7 画风锚点句放到最前面，§3.8 排除项放到最后</td>
+</tr>
+<tr>
+<td>荧光黄青鲨鱼画成写实鲨鱼</td>
+<td>强调「扁平 2D 涂鸦贴纸」，并喂 @图片5</td>
+</tr>
+<tr>
+<td>故障不够狠</td>
+<td>单独写出「0.5 秒青蓝反色一帧、0.6 秒洋红反色一帧」这类到帧的指令；时间戳是时间预算，不是逐帧剪辑点，别要求一秒内完成三件事</td>
+</tr>
+<tr>
+<td>切点没踩鼓点</td>
+<td>用 §9 分段，让每段的时间表更短；或用写法 A1 直接参考原片节奏</td>
+</tr>
+<tr>
+<td>有平台水印</td>
+<td>用 <code>dl_clean_ref.mp4</code>；提示词里写「不要出现任何平台水印」</td>
+</tr>
+</tbody>
+</table>
+<p><strong>后期叠加清单（建议）：</strong></p>
+<ol>
+<li>「虚环」LOGO：用真实 LOGO 文件，10.1–12.1 秒，位置中心 (360, 632)，宽约 400 px；</li>
+<li>右上角铭牌与左侧标签：用 <code>parts\P17_nameplate.png</code>、<code>P18_vtype_tags.png</code> 重新排版，按 §2 镜头 7 的时间表做入场动画；</li>
+<li>片尾卡：12.1–15.13 秒，文字用真实字体（思源黑体 Heavy 或相近），位置见 §2 镜头 10 的表；</li>
+<li>竖排「NANA7MI」：深梅紫 <code>#70006A</code>，旋转 90° 贴右缘，0.07–0.93 秒；</li>
+<li>全片叠加：横向扫描线、RGB 色差、块状故障（用故障特效插件）；</li>
+<li>音频：如果生成的音频不满意，用 §11 的时间点配新的 BGM；终点 13.15 秒淡出，之后 2 秒静音。</li>
+</ol>
+<hr>
+<h2 id="13">13. 来源与说明</h2>
+<ul>
+<li>Seedance 2.5 官方发布文：<a href="https://seed.bytedance.com/zh/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5">一镜成片，随心参考｜Seedance 2.5 正式发布</a>——单次生成最长 30 秒、单次最多 30 张图片 / 10 段视频 / 10 段音频、<code>@图片 1</code> / <code>@视频 1</code> 的引用写法、时间戳控制。</li>
+<li>官方提示词指南（Higgsfield 转载）：<a href="https://higgsfield.ai/enterprise-help-center/platform/seedance-prompt-guides">Seedance 2.5 Prompt Guide</a>——提示词公式「主体 + 动作 + 场景 + 风格 + 镜头 + 音频」、<code>@Image 1 defines …</code> 的绑定写法、音乐 <code>()</code> / 音效 <code>&lt;&gt;</code> / 对白 <code>{}</code> / 字幕 <code>【】</code> 语法、时间范围写法、主体参考图推荐 1–8 张。</li>
+<li><strong>没有查证到的事</strong>：9:16 在你使用的平台是否可选（搜索摘要里火山方舟 API 文档列了 9:16，我没有核实原页面）；屏幕文字渲染的可靠度（官方页面没有承诺）；单段最短时长（我按 ≥4 秒的保守做法分段）；单张参考图的大小限制（指南只提到单张不超过 4K）。使用前请以你所用平台的页面为准。</li>
+<li>本手册里关于「剑 + 圆锯盘是同一件武器」「靴子终点露出赤足」「披风是鲨鱼鳍形」「红色标签上的字不可读」等，都是我从 720p 画面里的判断；标了「不可读」的地方没有硬编。</li>
+<li>去水印用的是 OpenCV 逐帧修补（参考图与参考视频），复杂画面处会有轻微涂抹；它们只用来做参考输入。</li>
+</ul><script>
+document.querySelectorAll('pre').forEach(function(pre){
+  var b=document.createElement('button'); b.className='copy'; b.textContent='复制';
+  b.onclick=function(){var t=pre.querySelector('code')?pre.querySelector('code').innerText:pre.innerText;
+    navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制'},1400)})};
+  pre.appendChild(b);
+});
+document.querySelectorAll('img').forEach(function(i){i.style.cursor='zoom-in';i.onclick=function(){window.open(i.src,'_blank')}});
+</script></body></html>

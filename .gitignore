@@ -1,0 +1,25 @@
+# 未上传的历史版本、备份与原始参考媒体
+/dl-recreate/
+/updream-backup/
+/dl.mp4
+/Tpose.png
+
+# 原片拆帧与参考图素材（仅保留分析文档）
+/dl-analysis/frames_all/
+/dl-analysis/keyframes/
+/dl-analysis/parts/
+/dl-analysis/dl_clean_ref.mp4
+/dl-analysis/storyboard_overview.png
+
+# 渲染输出与临时工作目录
+/dl-recreate-pro/out/
+/dl-recreate-pro/work/
+*.mp4
+*.log
+
+# 依赖与本地缓存
+node_modules/
+__pycache__/
+*.pyc
+.vscode/
+.claude/

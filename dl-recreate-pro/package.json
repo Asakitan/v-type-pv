@@ -1,0 +1,12 @@
+{
+  "name": "dl-recreate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pv": "node tools/server.mjs --port 8761",
+    "snap": "node tools/snap.mjs",
+    "export": "node tools/export.mjs"
+  }
+}
+
+

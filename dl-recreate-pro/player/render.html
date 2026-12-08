@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>render</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id="c" width="720" height="1280"></canvas>
+<script type="module">
+import { boot, renderFrame, META, shotAt } from '../src/main.js';
+const c = document.getElementById('c');
+window.meta = () => META;
+window.frameDataURL = (t) => { renderFrame(t); return c.toDataURL('image/png'); };
+window.sinkFrame = async (t, key) => {
+  renderFrame(t);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  await fetch('/sink?key=' + encodeURIComponent(key), { method: 'POST', body: blob });
+};
+boot(c).then(() => { window.__ready = true; }).catch(e => { window.__error = String(e && e.stack || e); console.error(window.__error); });
+</script>
+
+

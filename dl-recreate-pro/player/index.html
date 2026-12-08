@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>dl-recreate · 预览</title>
+<style>
+html,body{margin:0;height:100%;background:#111;color:#ddd;font:13px/1.4 'Microsoft YaHei',sans-serif;overflow:hidden}
+#wrap{display:flex;height:100%}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}
+canvas{height:96vh;aspect-ratio:9/16;background:#000;box-shadow:0 0 30px #000}
+#side{width:300px;padding:12px;box-sizing:border-box;background:#1b1b22;overflow:auto}
+button{background:#b04fe0;color:#fff;border:0;border-radius:4px;padding:5px 10px;cursor:pointer;margin:2px}
+input[type=range]{width:100%}
+.shot{padding:3px 6px;border-radius:3px;cursor:pointer}.shot:hover{background:#2c2c3a}.shot.on{background:#46285e}
+kbd{background:#333;border-radius:3px;padding:0 4px}
+</style>
+<div id="wrap"><div id="stage"><canvas id="c" width="720" height="1280"></canvas></div>
+<div id="side">
+  <div><button id="play">▶ 播放</button><button id="ref">♪ 原片音频：关</button></div>
+  <div style="margin:6px 0"><span id="tl">0.00 s</span> · 帧 <span id="fr">1</span> / 454</div>
+  <input id="sl" type="range" min="0" max="453" step="1" value="0">
+  <div style="margin:8px 0">循环 A–B：<button id="a">A=此刻</button><button id="b">B=此刻</button><button id="lp">循环：关</button> <span id="ab"></span></div>
+  <div style="margin:8px 0;color:#999"><kbd>空格</kbd> 播放/暂停 · <kbd>←</kbd><kbd>→</kbd> 逐帧 · <kbd>Shift</kbd>+方向键 ±10 帧 · 链接 <kbd>#t=3.5</kbd></div>
+  <div id="shots"></div>
+</div></div>
+<script type="module">
+import { boot, renderFrame, META } from '../src/main.js';
+const c = document.getElementById('c'), $ = (id) => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const audio = new Audio(q.get('audio') || '../assets/audio/ref_audio.wav'); audio.preload = 'auto';
+let t = 0, playing = false, last = 0, A = null, B = null, loop = false, withAudio = false;
+const clampT = (x) => Math.max(0, Math.min(META.duration - 1 / 30, x));
+function show() { renderFrame(t); const n = Math.min(453, Math.floor(t * 30 + 1e-6)); $('tl').textContent = t.toFixed(2) + ' s'; $('fr').textContent = n + 1; $('sl').value = n;
+  document.querySelectorAll('.shot').forEach(e => e.classList.toggle('on', t >= +e.dataset.a && t < +e.dataset.b)); }
+function seek(x) { t = clampT(x); if (withAudio) audio.currentTime = t; show(); }
+function tick(ts) { if (playing) { const dt = (ts - last) / 1000; t += dt; if (loop && A != null && B != null && t >= B) { t = A; if (withAudio) audio.currentTime = t; }
+    if (t >= META.duration) { t = 0; if (withAudio) audio.currentTime = 0; } show(); } last = ts; requestAnimationFrame(tick); }
+function play(p) { playing = p; $('play').textContent = p ? '⏸ 暂停' : '▶ 播放'; if (withAudio) { if (p) { audio.currentTime = t; audio.play().catch(() => {}); } else audio.pause(); } }
+$('play').onclick = () => play(!playing);
+$('ref').onclick = () => { withAudio = !withAudio; $('ref').textContent = '♪ 原片音频：' + (withAudio ? '开' : '关'); if (!withAudio) audio.pause(); else if (playing) { audio.currentTime = t; audio.play(); } };
+$('sl').oninput = (e) => seek(+e.target.value / 30);
+$('a').onclick = () => { A = t; $('ab').textContent = `A ${A.toFixed(2)} B ${B == null ? '-' : B.toFixed(2)}`; };
+$('b').onclick = () => { B = t; $('ab').textContent = `A ${A == null ? '-' : A.toFixed(2)} B ${B.toFixed(2)}`; };
+$('lp').onclick = () => { loop = !loop; $('lp').textContent = '循环：' + (loop ? '开' : '关'); };
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space') { e.preventDefault(); play(!playing); }
+  else if (e.code === 'ArrowRight') { play(false); seek(t + (e.shiftKey ? 10 : 1) / 30); }
+  else if (e.code === 'ArrowLeft') { play(false); seek(t - (e.shiftKey ? 10 : 1) / 30); }
+});
+const hashT = () => { const m = /t=([\d.]+)/.exec(location.hash); return m ? +m[1] : 0; };
+addEventListener('hashchange', () => seek(hashT()));
+boot(c).then(() => {
+  const box = $('shots');
+  for (const s of META.shots) { const d = document.createElement('div'); d.className = 'shot'; d.dataset.a = s.t0; d.dataset.b = s.t1; d.textContent = `${s.id} ${s.t0.toFixed(2)}–${Math.min(s.t1, META.duration).toFixed(2)} ${s.name}`; d.onclick = () => seek(s.t0); box.appendChild(d); }
+  seek(hashT()); requestAnimationFrame(tick);
+}).catch(e => { document.body.innerHTML = '<pre style="color:#f88;padding:20px">' + (e.stack || e) + '</pre>'; });
+</script>
+</html>
+
+
